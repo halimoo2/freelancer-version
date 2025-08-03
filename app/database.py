@@ -12,7 +12,7 @@ from datetime import datetime
 import logging
 from pathlib import Path
 
-from app.models import ProjectEntry, AffiliateInstitution, ProjectEntryResponse
+from app.models import ProjectEntry, AffiliateInstitution, ProjectEntryResponse, MediaContent, ExternalLink
 
 logger = logging.getLogger(__name__)
 
