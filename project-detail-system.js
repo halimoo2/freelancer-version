@@ -460,21 +460,61 @@ class ProjectDetailSystem {
         this.updateMedia();
     }
     
+    showLoadingState() {
+        // Hide NDA overlay
+        if (this.ndaOverlay) {
+            this.ndaOverlay.style.display = 'none';
+        }
+
+        // Show loading content
+        if (this.titleElement) {
+            this.titleElement.textContent = 'Loading...';
+        }
+
+        if (this.dateRangeElement) {
+            this.dateRangeElement.textContent = '...';
+        }
+
+        if (this.statusElement) {
+            this.statusElement.textContent = 'Loading';
+        }
+
+        if (this.summaryElement) {
+            this.summaryElement.innerHTML = '<p>Loading project details...</p>';
+        }
+    }
+
+    showErrorState(errorMessage) {
+        // Hide NDA overlay
+        if (this.ndaOverlay) {
+            this.ndaOverlay.style.display = 'none';
+        }
+
+        // Show error content
+        if (this.titleElement) {
+            this.titleElement.textContent = 'Error Loading Project';
+        }
+
+        if (this.summaryElement) {
+            this.summaryElement.innerHTML = `<p>Failed to load project details: ${errorMessage}</p><p>Please try again later.</p>`;
+        }
+    }
+
     showNDAProtectedView() {
         // Show NDA overlay
         if (this.ndaOverlay) {
             this.ndaOverlay.style.display = 'flex';
         }
-        
+
         // Update basic project info
         if (this.titleElement) {
             this.titleElement.textContent = this.currentProject.title;
         }
-        
+
         if (this.dateRangeElement) {
             this.dateRangeElement.textContent = '●●●● ●●●● - ●●●● ●●●●';
         }
-        
+
         if (this.statusElement) {
             this.statusElement.textContent = 'Protected';
         }
