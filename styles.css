@@ -1046,33 +1046,103 @@ body:has(#theme-toggle:checked) .date-input {
 }
 
 @media (max-width: 480px) {
-    .filter-controls {
-        grid-template-columns: 1fr;
-        gap: 8px;
+    .filters-section {
+        padding: 15px 0;
     }
 
-    .filter-bar {
+    .filters-container {
+        padding: 0 10px;
+    }
+
+    .primary-filters {
         padding: 12px;
-        gap: 10px;
     }
 
-    .search-input {
-        padding: 10px 12px 10px 36px;
+    .filter-title {
+        font-size: 1.2rem;
+    }
+
+    .clear-all-btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+
+    .filter-category {
+        padding: 12px;
+    }
+
+    .filter-section-label {
         font-size: 0.95rem;
     }
 
-    .search-icon {
-        left: 12px;
-        font-size: 0.9rem;
+    .filter-description {
+        font-size: 0.8rem;
+    }
+
+    /* Smaller Pills for Mobile */
+    .filter-pill {
+        padding: 6px 10px;
+        font-size: 0.8rem;
+        gap: 4px;
+    }
+
+    .pill-check {
+        font-size: 0.8rem;
+    }
+
+    /* Compact Secondary Filters */
+    .secondary-filters {
+        padding: 12px;
+    }
+
+    .filter-group {
+        min-width: unset;
     }
 
     .filter-select {
         padding: 8px 10px;
-        font-size: 0.9rem;
+        font-size: 0.85rem;
     }
 
     .privacy-btn {
-        padding: 8px 12px;
+        padding: 8px 10px;
+        font-size: 0.8rem;
+    }
+
+    /* Compact Active Filters */
+    .active-filters-section {
+        padding: 12px;
+    }
+
+    .filter-logic-indicator {
+        padding: 6px 12px;
+    }
+
+    .logic-text,
+    .logic-formula {
+        font-size: 0.8rem;
+    }
+
+    .filter-chip {
+        font-size: 0.75rem;
+        padding: 4px 8px;
+        gap: 4px;
+    }
+
+    .filter-chip .remove-btn {
+        width: 16px;
+        height: 16px;
+        font-size: 0.7rem;
+    }
+
+    /* Search Input */
+    .search-input {
+        padding: 10px 12px 10px 36px;
+        font-size: 0.9rem;
+    }
+
+    .search-icon {
+        left: 12px;
         font-size: 0.85rem;
     }
 }
@@ -1925,7 +1995,7 @@ h1.clicked {
         position: relative;
     }
 
-    /* vertical line ��� flush left side */
+    /* vertical line – flush left side */
     .industry-link::after {
         content: '';
         position: absolute;
