@@ -1,0 +1,1067 @@
+/* Theme variables */
+body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    --bg-clr: #f9fafb;
+    --text-clr: #333;
+    --accent-clr: #ff9900;
+    --svg-stroke: #000;
+    --icon-clr: #000;
+    --industry-clr: #555; /* subtle grey for industry tape */
+    --tag-bg: #e7e7e7;
+
+    background-color: var(--bg-clr);
+    color: var(--text-clr);
+}
+
+/* Dark theme when checkbox checked */
+body:has(#theme-toggle:checked) {
+    --bg-clr: #121212;
+    --text-clr: #f5f5f5;
+    --accent-clr: #ffcc00;
+    --svg-stroke: #f5f5f5;
+    --icon-clr: #f5f5f5;
+    --industry-clr: #bbbbbb; /* lighter grey for dark theme */
+    --tag-bg: #444;
+}
+
+/* Apply accent to links */
+a {
+    color: var(--text-clr);
+}
+
+/* Update discipline link colours */
+.discipline-link {
+    --fg: var(--text-clr);
+}
+
+/* Theme toggle button */
+.theme-toggle-label {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 1200;
+    color: var(--text-clr);
+    transition: color 0.3s ease;
+}
+
+body:has(#theme-toggle:checked) .theme-toggle-label {
+    color: var(--accent-clr);
+}
+
+
+header {
+    padding: 100px 40px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+header p {
+    font-size: 1.4rem; /* increased size */
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 0.2rem; /* tighter gap below name */
+}
+
+header p span {
+    display: inline; /* Default inline for wider screens */
+}
+
+/* Hide all name spans by default, then show the desired one */
+header h1 span { 
+    display: none;
+}
+header h1 .full-name { 
+    display: inline;
+}
+
+/* For medium screens (max-width:1024px): hide full name and show short name */
+@media (max-width: 1024px) {
+    header h1 {
+        /* font-size: 2.5rem; */
+    }
+    header h1 .full-name {
+        display: none;
+    }
+    header h1 .short-name {
+        display: inline;
+    }
+}
+
+/* For small screens (max-width:768px): hide short name and show shortest name */
+@media (max-width: 768px) {
+
+    header p {
+        flex-direction: column; /* Stack items vertically */
+        gap: 0.2rem; /* Reduce spacing between stacked items */
+    }
+
+    header p span {
+        display: block; /* Stack each section */
+    }
+
+    /* Hide the '|' separators (assumed to be the 2nd and 4th spans) */
+    header p span:nth-child(2),
+    header p span:nth-child(4) {
+        display: none;
+    }
+
+    header h1 {
+        /* font-size: 2rem; */
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+    }
+    header h1 .short-name {
+        display: none;
+    }
+    header h1 .shortest-name {
+        display: inline;
+    }
+    .pipe {
+        display: none;
+    }
+}
+
+.industry-tape {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem; /* Adjust spacing between words for large screens */
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--industry-clr);
+    height: auto; /* Allow height to adjust dynamically */
+    overflow: visible; /* Ensure all text is visible */
+}
+
+.animated-text {
+    display: flex; /* Use flexbox to align words horizontally */
+    flex-wrap: nowrap; /* Prevent wrapping for large screens */
+    justify-content: center;
+    gap: 1rem; /* Ensure consistent spacing between words */
+    text-align: center;
+}
+
+.animated-text span {
+    display: inline-block;
+    white-space: nowrap; /* Prevent words from breaking */
+    transform: none;
+    transition: none;
+}
+
+/* For small screens, simply stack the words without rotation */
+@media (max-width: 768px) {
+    .pipe {
+        display: none;
+    }
+    .industry-tape {
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 0;
+        margin: 0 auto;
+        justify-content: center;
+        padding-top: 0;
+    }
+
+    /* keep flexbox layout */
+    .animated-text {
+        display: flex;
+        align-items: flex-start;
+        gap: 0;
+    }
+
+    /* FIXED WIDTH makes every box equal, so overlap is consistent */
+    .animated-text label {
+        width: 3rem;            /* expanded width to fit longest word */
+        text-align: center;
+        transform: rotate(-55deg);
+        transform-origin: top left;
+        margin: 0;
+    }
+
+    /* overlap successive boxes by a fixed amount */
+    .animated-text label + label {
+        margin-left: -4rem;   /* adjust overlap for new width */
+    }
+
+    .animated-text span {
+        transform: rotate(-45deg);
+        transform-origin: center left; /* hinge at bottom-left */
+        margin: 0;
+        padding-right: 0;
+    }
+
+    /* overlap successive words */
+    .animated-text span + span {
+        margin-left: -1.9rem; /* tune for overlap */
+    }
+
+    .animated-text span:last-child {
+        padding-right: 0; /* no extra space after last */
+    }
+
+    /* remove negative margin rule */
+    .animated-text span:not(:first-child) {
+        margin-left: 0;
+    }
+
+    .linkedin-icon {
+        display: block; /* Ensure it is displayed as a block element */
+        margin: 2rem auto 0; /* Add margin to position it below the text */
+        text-align: center; /* Center the LinkedIn icon */
+    }
+}
+
+/* Remove old override as variable handles colour */
+
+.section {
+    padding: 40px;
+    max-width: 800px;
+    margin: auto;
+    text-overflow: ellipsis;
+}
+
+.project, .experience {
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border-radius: 8px;
+}
+
+.project summary, .experience summary {
+    cursor: pointer;
+    outline: none;
+}
+
+/* Make tags smaller than the industry-tape (industry-tape is 0.8rem) */
+.tags span, .skills span, .mini-card .tag {
+    display: inline-block;
+    background-color: var(--tag-bg);
+    padding: 4px 8px;
+    margin: 4px;
+    border-radius: 5px;
+    font-size: 0.7rem;  /* reduced from 0.85rem */
+}
+
+.footer {
+    margin-top: auto; /* Push the footer to the bottom */
+    background-color: #333; /* Dark background */
+    color: white; /* White text */
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+}
+
+.linkedin-icon {
+    display: inline-block; /* Prevent the icon from taking the full width */
+    
+    margin: 0; /* Reduce spacing below the icon */
+    margin-top: 1em;
+    text-align: center;
+    position: relative;
+    font-size: 2rem;
+    color: var(--icon-clr);
+    text-decoration: none;
+    transition: color 0.3s ease, background 0.3s ease, opacity 0.3s ease; /* Add opacity transition */
+    opacity: 1; /* Default opacity */
+}
+
+.linkedin-icon:hover {
+    background: linear-gradient(45deg, #ffcc00, #ff9900); /* Mustard yellow to gold gradient */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; /* Ensure text remains visible */
+    color: transparent; /* Prevent default color from overriding the gradient */
+    opacity: 0.8; /* Add fade effect */
+}
+
+.svg-container {
+    width: 100%;
+    max-width: 200px;
+    margin: 5px auto; /* Reduce spacing above the SVG */
+    display: flex;
+    justify-content: center;
+    text-align: center; /* Ensure the SVG is centered inside the container */
+    position: relative; /* Allow absolute positioning for child elements */
+}
+  
+svg {
+    display: block; /* Ensure the SVG is treated as a block element */
+    margin: 0 auto; /* Center the SVG within the container */
+    width: 100%;
+    height: auto;
+    padding-top: 0;;
+}
+
+/* Softer drawn animation for SVG strokes */
+.svg-container line {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: drawLine 0.5s ease-in-out forwards;
+    stroke: var(--svg-stroke) !important;
+}
+
+/* Animate vertical lines (lines 1, 3) and left horizontal line (line 4) */
+.svg-container line:nth-child(1) { animation-delay: 0s; }
+.svg-container line:nth-child(2) { animation-delay: 0.05s; }
+.svg-container line:nth-child(3) { animation-delay: 0.1s; }
+.svg-container line:nth-child(4) { animation-delay: 0.15s; }
+
+/* Animate right side (lines 5 and 6) after left side and container */
+.svg-container line:nth-child(5) { animation-delay: 0.25s; }
+.svg-container line:nth-child(6) { animation-delay: 0.3s; }
+.svg-container line:nth-child(7) { animation-delay: 0.35s; }
+.svg-container line:nth-child(8) { animation-delay: 0.4s; }
+@keyframes drawLine {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Mini card styles */
+.mini-card {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    position: absolute;
+    z-index: 10;
+    padding: 5px 10px;
+    opacity: 0;
+}
+mini-card a {
+    text-decoration: none;
+    color: inherit;
+    font-size: 0.9rem;
+}
+.mini-card .tag {
+    display: inline-block;
+    background-color: var(--tag-bg);
+    padding: 4px 8px;
+    margin: 4px;
+    border-radius: 7px;
+    font-size: 0.85rem;
+}
+
+/* Mini card tag hidden by default, with folding animation on hover */
+.mini-card a .tag {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+    transition: transform 0.1s ease, opacity 0.1s ease;
+    font-size: 0.7rem;  /* increased from 0.5rem for tag text */
+}
+
+.mini-card a:hover .tag {
+    transform: scaleY(1);
+    opacity: 1;
+}
+
+.mini-card a .tag {
+    display: block;
+    margin-top: 4px; /* adjust spacing as needed */
+}
+
+.mini-card .tag::before,
+.mini-card .tag::after {
+    font-size: 0.7rem;  /* align bracket sizes with tag text */
+}
+
+/* Define fadeIn keyframes for the mini-cards */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+/* Position for the Contract/Consult mini card under the right svg line */
+.mini-card.contract {
+    top: 170px;
+    right: 0;
+    transform: translateX(37%);
+    animation: fadeIn 0.5s ease forwards;
+    animation-delay: 0.45s;
+}
+
+/* Position for the Employ/Hire mini card under the left svg line */
+.mini-card.employ {
+    top: 80px;
+    left: 0;
+    transform: translateX(-37%);
+    animation: fadeIn 0.5s ease forwards;
+    animation-delay: 0.2s;
+}
+
+/* Default behavior for all divs to be horizontally centered */
+div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Specific styling for the contact icon */
+.contact-icon {
+    font-size: 2rem;
+    margin: 0; /* Reduce spacing below the envelope icon */
+    padding: 0;
+    text-align: center;
+}
+
+/* Remove existing a:hover gradient rule and add underline animation */
+a {
+    position: relative;
+    background: none;
+    color: inherit;
+    text-decoration: none;
+}
+
+a::after {
+    display: none;
+}
+
+a:hover {
+    color: inherit;
+}
+
+.logo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 20px;
+    z-index: 900;
+}
+
+.menu {
+    position: fixed;
+    top: 30px;
+    left: 0;
+    padding: 20px;
+    z-index: 1000;
+}
+
+/* Secret share-code form styling */
+.sharecode-form {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.sharecode-form input[type="password"] {
+    padding: 10px 15px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 250px;
+    background-color: #fff;
+    transition: border-color 0.3s ease;
+}
+
+.sharecode-form input[type="password"]:focus {
+    border-color: #ff9900;
+    outline: none;
+}
+
+.sharecode-form input::placeholder {
+    color: #aaa;
+    font-style: italic;
+}
+
+.sharecode-form button {
+    padding: 10px 20px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: #ff9900;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.sharecode-form button:hover {
+    background-color: #e68a00;
+}
+
+/* Style for the icon button */
+.icon-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: #333; /* Match the dark text color */
+    transition: color 0.3s ease;
+}
+
+.icon-button:hover {
+    color: #ff9900; /* Change to orange on hover */
+}
+
+.icon-button i {
+    transition: transform 0.3s ease;
+}
+
+.icon-button:hover i {
+    transform: rotate(20deg); /* Add a slight rotation effect */
+}
+
+#hidden-input {
+    display: none;
+    margin-top: 10px;
+    font-size: 1.2rem;
+    text-align: center;
+    border: none;
+    border-bottom: 2px solid #333;
+    outline: none;
+    width: 200px;
+    background: transparent;
+    color: #333;
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 2px;
+    transition: all 0.3s ease;
+}
+
+#hidden-input:focus {
+    border-bottom: 2px solid #ff9900;
+}
+
+h1 {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+h1.clicked {
+    transform: translateY(10px);
+}
+
+/* Hide the checkbox */
+.toggle-checkbox {
+    display: none;
+}
+
+/* Style the label to make the header clickable */
+.toggle-label {
+    cursor: pointer;
+}
+
+/* Show the text input when the checkbox is checked */
+.toggle-checkbox:checked ~ #hidden-input {
+    display: block;
+}
+
+/* Hide the fold-down span by default */
+#fold-down {
+    display: none;
+    margin-top: 10px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+/* Show the fold-down span when the checkbox is checked */
+.toggle-checkbox:checked ~ #fold-down {
+    display: block;
+}
+
+/* Style the secure input to prevent horizontal scrolling and adjust width dynamically */
+#secure-input {
+    font-family: 'Courier New', Courier, monospace; /* Typewriter/Coding font */
+    font-size: 1.2rem;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    outline: none;
+    width: calc(15ch + 30px); /* Width based on 15 characters plus padding */
+    background: transparent;
+    color: #333;
+    letter-spacing: 2px; /* Add spacing between letters */
+    transition: border-color 0.3s ease;
+    overflow: hidden; /* Prevent horizontal scrolling */
+    white-space: nowrap; /* Prevent text wrapping */
+}
+
+#secure-input:focus {
+    border-color: #ff9900;
+}
+
+#secure-input::placeholder {
+    font-family: 'Courier New', Courier, monospace; /* Match placeholder font */
+    color: #aaa;
+    font-style: italic;
+}
+
+/* Style the button */
+#fold-down .icon-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: #333;
+    margin-left: 10px;
+    transition: color 0.3s ease;
+}
+
+#fold-down .icon-button:hover {
+    color: #ff9900;
+}
+
+::selection{
+    background: #ffcc00; /* Highlight color */
+    color: #333; 
+}
+
+/* Discipline link styles */
+.discipline-link {
+    --line-length: 50%; /* Adjust this value to control underline length */
+    --fg: var(--text-clr); /* store initial text colour */
+    --bg: transparent; /* initial background */
+    display: inline-block; /* Allow padding on all sides */
+    padding: 2px 6px; /* Expand clickable/background area */
+    position: relative;
+    text-decoration: none; /* Remove default underline */
+    color: inherit; /* Inherit text color */
+    cursor: pointer;
+    background: var(--bg);
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+/* Persistent toggle colour swap */
+.discipline-link.active {
+    background-color: var(--text-clr);
+    color: var(--bg-clr);
+}
+
+/* Optional click animation */
+.discipline-link:active {
+    filter: brightness(0.9);
+}
+
+.double-line-centre::after {
+    display: block; /* Ensure the pseudo-element is rendered */
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -2px; /* Distance below text */
+    width: 0%; /* Start with no width */
+    height: 0; /* Height handled by border */
+    border-bottom: 1px solid currentColor; /* Thin underline */
+    transform: translateX(-50%); /* Keep centred */
+    transition: width 0.3s ease; /* Animate width only */
+}
+
+.double-line-centre:hover::after {
+    width: var(--line-length); /* Grow to desired length */
+}
+
+/* Top line animation */
+.double-line-centre::before {
+    display: block;
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -2px; /* Distance above text */
+    width: 0%;
+    height: 0;
+    border-top: 1px solid currentColor; /* Thin line */
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+}
+
+.double-line-centre:hover::before {
+    width: var(--line-length);
+}
+
+/* Variant: top line from right, bottom line from left */
+.top-right-bott-left {
+    --line-length: 50%;
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.top-right-bott-left::before {
+    display: block;
+    content: '';
+    position: absolute;
+    right: 0;
+    top: -2px;
+    width: 0%;
+    height: 0;
+    border-top: 1px solid currentColor;
+    transition: width 0.3s ease;
+}
+
+.top-right-bott-left:hover::before {
+    width: var(--line-length);
+}
+
+.top-right-bott-left::after {
+    display: block;
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+    width: 0%;
+    height: 0;
+    border-bottom: 1px solid currentColor;
+    transition: width 0.3s ease;
+}
+
+.top-right-bott-left:hover::after {
+    width: var(--line-length);
+}
+
+/* Variant: top line from left, bottom line from right */
+.top-left-bott-right {
+    --line-length: 50%;
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+.top-left-bott-right::before {
+    display: block;
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -2px;
+    width: 0%;
+    height: 0;
+    border-top: 1px solid currentColor;
+    transition: width 0.3s ease;
+}
+
+.top-left-bott-right:hover::before {
+    width: var(--line-length);
+}
+
+.top-left-bott-right::after {
+    display: block;
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: -2px;
+    width: 0%;
+    height: 0;
+    border-bottom: 1px solid currentColor;
+    transition: width 0.3s ease;
+}
+
+.top-left-bott-right:hover::after {
+    width: var(--line-length);
+}
+
+/* Override: on small screens, force centre-out animation for all discipline links */
+@media (max-width: 768px) {
+    .discipline-link::before,
+    .discipline-link::after {
+        left: 50% !important;
+        right: auto !important;
+        transform: translateX(-50%);
+        width: 0%;
+    }
+
+    .discipline-link:hover::before,
+    .discipline-link:hover::after {
+        width: var(--line-length);
+    }
+}
+
+/* Persist toggle using adjacent checkbox */
+.discipline-toggle:checked + .discipline-link {
+    background-color: var(--text-clr);
+    color: var(--bg-clr);
+}
+
+/* Remove default cursor from hidden inputs */
+.discipline-toggle {
+    display: none;
+}
+
+/* Industry link toggle styles */
+.industry-link {
+    cursor: pointer;
+    display: inline-block;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    color: var(--industry-clr);
+    user-select: none;
+    padding: 2px 4px; /* constant padding to avoid size shift */
+    font-weight: normal; /* revert to regular weight */
+}
+
+/* Faux-bold on hover */
+.industry-link:hover {
+    text-shadow: -0.4px 0 currentColor, 0 0.4px currentColor,
+                0.4px 0 currentColor, 0 -0.4px currentColor;
+}
+
+/* Toggled (active) state is thin **unless** also hovered */
+.industry-toggle:checked + .industry-link {
+    text-shadow: none;
+}
+
+.industry-toggle:checked + .industry-link:hover {
+    text-shadow: -0.4px 0 currentColor, 0 0.4px currentColor,
+                0.4px 0 currentColor, 0 -0.4px currentColor;
+}
+
+/* Bold (faux) on small-screen hover */
+@media (max-width: 768px) {
+    .industry-link:hover {
+        text-shadow: -0.4px 0 currentColor, 0 0.4px currentColor,
+                    0.4px 0 currentColor, 0 -0.4px currentColor;
+    }
+
+    .industry-toggle:checked + .industry-link {
+        text-shadow: none;
+    }
+
+    .industry-toggle:checked + .industry-link:hover {
+        text-shadow: -0.4px 0 currentColor, 0 0.4px currentColor,
+                    0.4px 0 currentColor, 0 -0.4px currentColor;
+    }
+}
+
+/* Default (large screen) horizontal layout includes labels */
+.animated-text label {
+    display: inline-block;
+    white-space: nowrap;
+    margin: 0 0.25rem; /* reduced gap */
+}
+
+/* Small screen overrides */
+@media (max-width: 768px) {
+    .animated-text label {
+        transform: rotate(-45deg);
+        transform-origin: center right; /* hinge at right side */
+        margin: 0;
+    }
+    .animated-text label + label {
+        margin-left: -2.2rem; /* more overlap to reduce gap */
+    }
+}
+
+/* Existing rules that referenced span also apply to label */
+.animated-text span, .animated-text label {
+    display: inline-block;
+}
+
+/* ---------------------------
+   Industry ticker (rotated / small-screen) interactions
+   Replace background-swap with bold text + vertical underline
+--------------------------- */
+@media (max-width: 768px) {
+    .industry-link {
+        position: relative;
+    }
+
+    /* vertical line – flush left side */
+    .industry-link::after {
+        content: '';
+        position: absolute;
+        left: 0;                        /* stick to left-most edge */
+        top: 0;
+        height: 0;
+        border-left: 1px solid currentColor;
+        transition: height 0.3s ease;
+    }
+
+    /* horizontal underline */
+    .industry-link::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        bottom: -2px;                  /* small offset below text */
+        width: 0;
+        border-bottom: 1px solid currentColor;
+        transition: width 0.3s ease;
+    }
+
+    /* active state (hover or checkbox) */
+    .industry-link:hover,
+    .industry-toggle:checked + .industry-link {
+        background-color: transparent;
+        color: var(--industry-clr);
+    }
+
+    .industry-link:hover::after,
+    .industry-toggle:checked + .industry-link::after {
+        height: 100%;                   /* draw vertical line */
+    }
+
+    .industry-link:hover::before,
+    .industry-toggle:checked + .industry-link::before {
+        width: 100%;                    /* draw horizontal underline */
+    }
+
+    /* ================================================
+       Industry-specific faint gradient backgrounds
+       (hover & active states) – small-screen mode
+    ================================================ */
+    /* Healthcare – YInMn Blue */
+    #ind-health + label:hover,
+    #ind-health:checked + label {
+        color: #4A7CB2; /* brighter for dark mode contrast */
+        background-image: none;
+    }
+
+    /* Surgery – Moonstone */
+    #ind-surg + label:hover,
+    #ind-surg:checked + label {
+        color: #4DA1A9;
+        background-image: none;
+    }
+
+    /* Metrology – Orange Peel */
+    #ind-metro + label:hover,
+    #ind-metro:checked + label {
+        color: #FFA630;
+        background-image: none;
+    }
+
+    /* Agriculture – Tea Green */
+    #ind-agri + label:hover,
+    #ind-agri:checked + label {
+        color: #8FBA61; /* deeper tea green for light mode visibility */
+        background-image: none;
+    }
+
+    /* AR/VR – Tyrian Purple */
+    #ind-xr + label:hover,
+    #ind-xr:checked + label {
+        color: #B04477; /* lighter purple for dark mode contrast */
+        background-image: none;
+    }
+}
+
+/* -------------------------------------------
+   Industry link colour swaps (large screens)
+   ------------------------------------------- */
+#ind-health + .industry-link:hover,
+#ind-health:checked + .industry-link {
+    color: #4A7CB2; /* Healthcare */
+    background-color: transparent;
+}
+
+#ind-surg + .industry-link:hover,
+#ind-surg:checked + .industry-link {
+    color: #4DA1A9; /* Surgery */
+    background-color: transparent;
+}
+
+#ind-metro + .industry-link:hover,
+#ind-metro:checked + .industry-link {
+    color: #FFA630; /* Metrology */
+    background-color: transparent;
+}
+
+#ind-agri + .industry-link:hover,
+#ind-agri:checked + .industry-link {
+    color: #8FBA61; /* Agriculture */
+    background-color: transparent;
+}
+
+#ind-xr + .industry-link:hover,
+#ind-xr:checked + .industry-link {
+    color: #B04477; /* AR / VR */
+    background-color: transparent;
+}
+
+/* -------------------------------------------
+   Industry link line-draw effect (large screens)
+   ------------------------------------------- */
+@media (min-width: 769px) {
+    .industry-link {
+        position: relative;
+    }
+
+    /* top line element */
+    .industry-link::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 0;
+        height: 0;
+        border-top: 1px solid currentColor;
+        transition: width 0.2s ease 0.2s; /* retract after vertical lines */
+    }
+
+    /* wrapper for vertical borders */
+    .industry-link::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 0;
+        border-left: 1px solid currentColor;
+        border-right: 1px solid currentColor;
+        box-sizing: border-box;
+        transition: height 0.2s ease 0s; /* retract first */
+    }
+
+    /* Hover / active state — play top first, then verticals */
+    .industry-link:hover::before,
+    .industry-toggle:checked + .industry-link::before {
+        width: 100%;
+        transition: width 0.2s ease 0s; /* draw immediately */
+    }
+
+    .industry-link:hover::after,
+    .industry-toggle:checked + .industry-link::after {
+        height: 100%;
+        transition: height 0.2s ease 0.2s; /* draw after top line */
+    }
+}
+
+/* Icon swap for theme toggle */
+.theme-toggle-label .fa-sun { display: none; }
+
+body:has(#theme-toggle:checked) .theme-toggle-label .fa-moon { display: none; }
+body:has(#theme-toggle:checked) .theme-toggle-label .fa-sun  { display: inline-block; }
+
+/* -------------------------------------------
+   Override hover colour when NOT selected
+   Ensures immediate visual reset on untoggle
+------------------------------------------- */
+#ind-health:not(:checked) + .industry-link:hover,
+#ind-surg:not(:checked) + .industry-link:hover,
+#ind-metro:not(:checked) + .industry-link:hover,
+#ind-agri:not(:checked) + .industry-link:hover,
+#ind-xr:not(:checked) + .industry-link:hover {
+    color: var(--industry-clr); /* revert to default */
+    background-color: transparent;
+}
+
+@media (max-width: 768px) {
+    #ind-health:not(:checked) + label:hover,
+    #ind-surg:not(:checked) + label:hover,
+    #ind-metro:not(:checked) + label:hover,
+    #ind-agri:not(:checked) + label:hover,
+    #ind-xr:not(:checked) + label:hover {
+        color: var(--industry-clr);
+        background-image: none;
+    }
+}
