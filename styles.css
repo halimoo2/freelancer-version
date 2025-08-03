@@ -417,6 +417,229 @@ div {
     text-align: center;
 }
 
+/* Filters placeholder container */
+.filters-container {
+    padding: 20px;
+    margin: 20px auto;
+    max-width: 1200px;
+    min-height: 40px;
+    border: 2px dashed var(--accent-clr);
+    border-radius: 8px;
+    background-color: rgba(255, 153, 0, 0.05);
+    color: var(--industry-clr);
+    font-style: italic;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.filters-container::after {
+    content: "Filters will be implemented in later phases";
+    font-size: 0.9rem;
+}
+
+/* Main projects section */
+.projects-main {
+    padding: 40px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: block;
+}
+
+/* Projects grid layout */
+.projects-grid {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    justify-content: center;
+    align-items: start;
+    margin: 0;
+    padding: 0;
+}
+
+/* Responsive grid adjustments */
+@media (max-width: 768px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .projects-main {
+        padding: 20px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .projects-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (min-width: 1400px) {
+    .projects-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Entry card styles */
+.entry-card {
+    background: var(--bg-clr);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.entry-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    border-color: var(--accent-clr);
+}
+
+.entry-card:focus {
+    outline: 2px solid var(--accent-clr);
+    outline-offset: 2px;
+}
+
+/* Card thumbnail */
+.card-thumbnail {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    transition: filter 0.3s ease;
+}
+
+/* Card content */
+.card-content {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    text-align: left;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.card-content h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-clr);
+    line-height: 1.3;
+}
+
+.card-content .date {
+    margin: 0 0 4px 0;
+    font-size: 0.85rem;
+    color: var(--industry-clr);
+    font-weight: 500;
+}
+
+.card-content .affiliates {
+    margin: 0 0 12px 0;
+    font-size: 0.9rem;
+    color: var(--text-clr);
+    font-style: italic;
+}
+
+.card-content .tags {
+    margin: 0 0 12px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.card-content .summary {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--text-clr);
+    flex-grow: 1;
+}
+
+/* NDA-gated card styles */
+.entry-card.nda-gated {
+    position: relative;
+}
+
+.entry-card.nda-gated .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    padding: 20px;
+    text-align: center;
+    border-radius: 12px;
+}
+
+.entry-card.nda-gated .overlay i {
+    font-size: 2rem;
+    margin-bottom: 12px;
+    color: var(--accent-clr);
+}
+
+.entry-card.nda-gated .overlay p {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* Blur effect for NDA content */
+.blurred {
+    filter: blur(8px);
+    -webkit-filter: blur(8px);
+}
+
+.entry-card.nda-gated .card-content.blurred {
+    user-select: none;
+    pointer-events: none;
+}
+
+/* Dark theme adjustments */
+body:has(#theme-toggle:checked) .entry-card {
+    background: #1a1a1a;
+    border-color: #333;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+body:has(#theme-toggle:checked) .entry-card:hover {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+body:has(#theme-toggle:checked) .card-thumbnail {
+    border-bottom-color: #333;
+}
+
+body:has(#theme-toggle:checked) .filters-container {
+    background-color: rgba(255, 204, 0, 0.1);
+    border-color: var(--accent-clr);
+}
+
 /* Specific styling for the contact icon */
 .contact-icon {
     font-size: 2rem;
