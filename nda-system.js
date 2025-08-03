@@ -477,18 +477,34 @@ class NDAAccessSystem {
     }
     
     // Public API for external control
-    reset() {
+    async reset() {
+        try {
+            // Call logout API if authenticated
+            if (this.isAuthenticated && this.authToken) {
+                await fetch('/api/auth/logout', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${this.authToken}`
+                    }
+                });
+            }
+        } catch (error) {
+            console.error('Error during logout:', error);
+        }
+
+        // Clear local state
         this.isAuthenticated = false;
+        this.clearStoredAuth();
         this.currentCode = '';
         this.clearCode();
         this.clearMessages();
         this.updateLockState();
-        
+
         // Re-lock all NDA cards
         this.ndaCards.forEach(card => {
             card.classList.remove('unlocked');
         });
-        
+
         console.log('NDA session reset');
     }
     
