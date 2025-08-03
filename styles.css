@@ -668,6 +668,12 @@ body:has(#theme-toggle:checked) .filters-container {
     border: 0;
 }
 
+/* Ensure proper heading hierarchy for screen readers */
+.projects-main h2 {
+    font-size: 1.5rem;
+    margin: 0 0 20px 0;
+}
+
 /* Improve keyboard navigation */
 .entry-card:focus {
     outline: none;
