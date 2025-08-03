@@ -140,40 +140,104 @@
     </header>
 
     <!-- Dynamic Filters Section -->
-    <section class="filters-section">
+    <section class="filters-section" role="region" aria-label="Project Filters">
         <div class="filters-container">
-            <!-- Search and Main Filters -->
-            <div class="filter-bar">
-                <div class="search-container">
-                    <label for="searchInput" class="sr-only">Search projects</label>
-                    <input type="text" id="searchInput" class="search-input" placeholder="Search projects..." aria-label="Search projects by title, description, or keywords">
-                    <i class="fas fa-search search-icon" aria-hidden="true"></i>
+            <!-- Primary Filter Controls -->
+            <div class="primary-filters">
+                <div class="filter-header">
+                    <h2 class="filter-title">Filter Projects</h2>
+                    <button type="button" class="clear-all-btn" id="clearAllFilters" aria-label="Clear all active filters">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                        Clear All
+                    </button>
                 </div>
 
-                <div class="filter-controls">
-                    <div class="filter-group">
-                        <label for="disciplineFilter" class="filter-label">Discipline</label>
-                        <select id="disciplineFilter" class="filter-select" aria-label="Filter by discipline">
-                            <option value="">All Disciplines</option>
-                            <option value="AI/ML">AI/ML</option>
-                            <option value="Computer Vision">Computer Vision</option>
-                            <option value="Robotics">Robotics</option>
-                            <option value="Electronics">Electronics</option>
-                            <option value="AR/VR">AR/VR</option>
-                        </select>
+                <!-- Search Filter -->
+                <div class="search-filter-group">
+                    <div class="search-container">
+                        <label for="searchInput" class="filter-section-label">Search Projects</label>
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search by title, description, or keywords..." aria-label="Search projects by title, description, or keywords">
+                        <i class="fas fa-search search-icon" aria-hidden="true"></i>
+                    </div>
+                </div>
+
+                <!-- Main Filter Categories -->
+                <div class="main-filter-categories">
+                    <!-- Disciplines Filter (Multi-select) -->
+                    <div class="filter-category">
+                        <h3 class="filter-section-label">Disciplines</h3>
+                        <p class="filter-description">Select one or more disciplines (required for filtering)</p>
+                        <div class="filter-pills-container" role="group" aria-labelledby="disciplines-label">
+                            <input type="checkbox" id="discipline-ai-ml" class="filter-checkbox" data-category="discipline" data-value="AI/ML">
+                            <label for="discipline-ai-ml" class="filter-pill">
+                                <span class="pill-text">AI/ML</span>
+                                <i class="fas fa-check pill-check" aria-hidden="true"></i>
+                            </label>
+
+                            <input type="checkbox" id="discipline-computer-vision" class="filter-checkbox" data-category="discipline" data-value="Computer Vision">
+                            <label for="discipline-computer-vision" class="filter-pill">
+                                <span class="pill-text">Computer Vision</span>
+                                <i class="fas fa-check pill-check" aria-hidden="true"></i>
+                            </label>
+
+                            <input type="checkbox" id="discipline-robotics" class="filter-checkbox" data-category="discipline" data-value="Robotics">
+                            <label for="discipline-robotics" class="filter-pill">
+                                <span class="pill-text">Robotics</span>
+                                <i class="fas fa-check pill-check" aria-hidden="true"></i>
+                            </label>
+
+                            <input type="checkbox" id="discipline-electronics" class="filter-checkbox" data-category="discipline" data-value="Electronics">
+                            <label for="discipline-electronics" class="filter-pill">
+                                <span class="pill-text">Electronics</span>
+                                <i class="fas fa-check pill-check" aria-hidden="true"></i>
+                            </label>
+
+                            <input type="checkbox" id="discipline-ar-vr" class="filter-checkbox" data-category="discipline" data-value="AR/VR">
+                            <label for="discipline-ar-vr" class="filter-pill">
+                                <span class="pill-text">AR/VR</span>
+                                <i class="fas fa-check pill-check" aria-hidden="true"></i>
+                            </label>
+                        </div>
                     </div>
 
-                    <div class="filter-group">
-                        <label for="industryFilter" class="filter-label">Industry</label>
-                        <select id="industryFilter" class="filter-select" aria-label="Filter by industry">
-                            <option value="">All Industries</option>
-                            <option value="Healthcare">Healthcare</option>
-                            <option value="Surgery">Surgery</option>
-                            <option value="Metrology">Metrology</option>
-                            <option value="Agriculture">Agriculture</option>
-                        </select>
-                    </div>
+                    <!-- Industries Filter (Multi-select) -->
+                    <div class="filter-category">
+                        <h3 class="filter-section-label">Industries</h3>
+                        <p class="filter-description">Select one or more industries (required for filtering)</p>
+                        <div class="filter-pills-container" role="group" aria-labelledby="industries-label">
+                            <input type="checkbox" id="industry-healthcare" class="filter-checkbox" data-category="industry" data-value="Healthcare">
+                            <label for="industry-healthcare" class="filter-pill">
+                                <span class="pill-text">Healthcare</span>
+                                <i class="fas fa-check pill-check" aria-hidden="true"></i>
+                            </label>
 
+                            <input type="checkbox" id="industry-surgery" class="filter-checkbox" data-category="industry" data-value="Surgery">
+                            <label for="industry-surgery" class="filter-pill">
+                                <span class="pill-text">Surgery</span>
+                                <i class="fas fa-check pill-check" aria-hidden="true"></i>
+                            </label>
+
+                            <input type="checkbox" id="industry-metrology" class="filter-checkbox" data-category="industry" data-value="Metrology">
+                            <label for="industry-metrology" class="filter-pill">
+                                <span class="pill-text">Metrology</span>
+                                <i class="fas fa-check pill-check" aria-hidden="true"></i>
+                            </label>
+
+                            <input type="checkbox" id="industry-agriculture" class="filter-checkbox" data-category="industry" data-value="Agriculture">
+                            <label for="industry-agriculture" class="filter-pill">
+                                <span class="pill-text">Agriculture</span>
+                                <i class="fas fa-check pill-check" aria-hidden="true"></i>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Secondary Filter Controls (Future Placeholders) -->
+            <div class="secondary-filters">
+                <h3 class="filter-section-label">Additional Filters</h3>
+                <div class="secondary-filter-row">
+                    <!-- Institution Filter -->
                     <div class="filter-group">
                         <label for="affiliationFilter" class="filter-label">Institution</label>
                         <select id="affiliationFilter" class="filter-select" aria-label="Filter by institution">
@@ -183,15 +247,27 @@
                             <option value="Renishaw PLC">Renishaw PLC</option>
                         </select>
                     </div>
-                </div>
 
-                <!-- Privacy Filter Toggle -->
-                <div class="privacy-filter">
-                    <span class="filter-label">Privacy</span>
-                    <div class="privacy-toggle" role="radiogroup" aria-label="Filter by privacy type">
-                        <button type="button" class="privacy-btn active" data-type="all" role="radio" aria-checked="true" aria-label="Show all projects">All</button>
-                        <button type="button" class="privacy-btn" data-type="public" role="radio" aria-checked="false" aria-label="Show public projects only">Public</button>
-                        <button type="button" class="privacy-btn" data-type="nda" role="radio" aria-checked="false" aria-label="Show NDA-protected projects only">NDA</button>
+                    <!-- Privacy Filter Toggle -->
+                    <div class="filter-group">
+                        <span class="filter-label">Privacy Type</span>
+                        <div class="privacy-toggle" role="radiogroup" aria-label="Filter by privacy type">
+                            <button type="button" class="privacy-btn active" data-type="all" role="radio" aria-checked="true" aria-label="Show all projects">All</button>
+                            <button type="button" class="privacy-btn" data-type="public" role="radio" aria-checked="false" aria-label="Show public projects only">Public</button>
+                            <button type="button" class="privacy-btn" data-type="nda" role="radio" aria-checked="false" aria-label="Show NDA-protected projects only">NDA</button>
+                        </div>
+                    </div>
+
+                    <!-- Sort Control -->
+                    <div class="filter-group">
+                        <label for="sortFilter" class="filter-label">Sort Order</label>
+                        <select id="sortFilter" class="filter-select" aria-label="Sort projects">
+                            <option value="relevance">Relevance (Primary Tags First)</option>
+                            <option value="matches">Most Tag Matches</option>
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="title">Title A-Z</option>
+                        </select>
                     </div>
                 </div>
             </div>
@@ -313,7 +389,7 @@
                         <span class="tag">●●●●●●●●</span>
                         <span class="tag">●●●●●●●●●●●</span>
                     </div>
-                    <p class="summary">●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●��●●●●●●●●●●●●●●●●●●●●●●●</p>
+                    <p class="summary">●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●��●●●●●●●●●●●���●●●●●●●●●●●</p>
                 </div>
             </div>
         </div>
