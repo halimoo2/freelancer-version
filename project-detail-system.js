@@ -362,26 +362,53 @@ class ProjectDetailSystem {
         }
     }
     
-    openProjectDetail(card) {
-        const projectTitle = card.getAttribute('data-title') || 'Unknown Project';
-        const projectData = this.projectTemplates[projectTitle];
-        
-        if (!projectData) {
-            console.warn(`No template data found for project: ${projectTitle}`);
+    async openProjectDetail(card) {
+        const projectId = card.getAttribute('data-id') || card.getAttribute('data-title');
+
+        if (!projectId) {
+            console.warn('No project ID found on card');
             return;
         }
-        
-        this.currentProject = projectData;
-        
-        // Check if project is NDA protected and user is not authenticated
-        if (projectData.isNDA && !this.isNDAAuthenticated()) {
-            this.showNDAProtectedView();
-        } else {
-            this.showProjectContent();
+
+        try {
+            // Show loading state
+            this.showModal();
+            this.showLoadingState();
+
+            // Fetch project data from API
+            const projectData = await this.fetchProjectById(projectId);
+            this.currentProject = projectData;
+
+            // Check if project is NDA protected and user is not authenticated
+            if (projectData.nda_required && !this.isNDAAuthenticated()) {
+                this.showNDAProtectedView();
+            } else {
+                this.showProjectContent();
+            }
+
+            console.log(`Opened project detail for: ${projectData.title}`);
+
+        } catch (error) {
+            console.error('Failed to open project detail:', error);
+
+            // Fallback to template data if API fails
+            const projectTitle = card.getAttribute('data-title') || 'Unknown Project';
+            const templateData = this.projectTemplates[projectTitle];
+
+            if (templateData) {
+                this.currentProject = templateData;
+
+                if (templateData.isNDA && !this.isNDAAuthenticated()) {
+                    this.showNDAProtectedView();
+                } else {
+                    this.showProjectContent();
+                }
+
+                console.log(`Opened project detail (fallback) for: ${projectTitle}`);
+            } else {
+                this.showErrorState(error.message);
+            }
         }
-        
-        this.showModal();
-        console.log(`Opened project detail for: ${projectTitle}`);
     }
     
     showProjectContent() {
