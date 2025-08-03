@@ -19,13 +19,63 @@ class NDAAccessSystem {
         this.init();
     }
     
-    init() {
+    async init() {
         this.setupElements();
         this.setupEventListeners();
-        this.updateLockState();
         this.setupKeyboardNavigation();
-        
+
+        // Check for existing authentication
+        await this.checkExistingAuth();
+
+        this.updateLockState();
+
         console.log('NDA Access System initialized');
+    }
+
+    async checkExistingAuth() {
+        try {
+            // Check localStorage for token
+            const storedToken = localStorage.getItem('nda_token');
+            const storedExpiry = localStorage.getItem('nda_expires');
+
+            if (storedToken && storedExpiry) {
+                const expiryDate = new Date(storedExpiry);
+                if (expiryDate > new Date()) {
+                    // Token is still valid, verify with backend
+                    const response = await fetch('/api/auth/status', {
+                        headers: {
+                            'Authorization': `Bearer ${storedToken}`
+                        }
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        if (data.authenticated) {
+                            this.isAuthenticated = true;
+                            this.authToken = storedToken;
+                            this.authExpiry = storedExpiry;
+                            this.unlockNDACards();
+                            console.log('Restored NDA session from storage');
+                            return;
+                        }
+                    }
+                }
+
+                // Token is invalid or expired, clear storage
+                this.clearStoredAuth();
+            }
+        } catch (error) {
+            console.error('Error checking existing auth:', error);
+            this.clearStoredAuth();
+        }
+    }
+
+    clearStoredAuth() {
+        localStorage.removeItem('nda_token');
+        localStorage.removeItem('nda_expires');
+        this.authToken = null;
+        this.authExpiry = null;
+        this.isAuthenticated = false;
     }
     
     setupElements() {
