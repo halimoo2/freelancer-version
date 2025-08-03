@@ -632,6 +632,45 @@ div {
     outline-offset: 2px;
 }
 
+/* Secondary Filters Section */
+.secondary-filters {
+    background: rgba(0, 0, 0, 0.02);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.secondary-filter-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+/* Future Filters Section */
+.future-filters {
+    background: rgba(128, 128, 128, 0.05);
+    border: 2px dashed rgba(128, 128, 128, 0.3);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.future-filter-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+}
+
+.placeholder-note {
+    font-size: 0.8rem;
+    color: var(--industry-clr);
+    font-style: italic;
+    margin-left: 8px;
+}
+
 /* Filter Controls Layout */
 .filter-controls {
     display: flex;
