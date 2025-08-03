@@ -914,35 +914,76 @@ div {
     transform: scale(1.1);
 }
 
-/* Dark Theme Support */
+/* Comprehensive Dark Theme Support */
 body:has(#theme-toggle:checked) .filters-section {
-    border-bottom-color: #333;
+    background: linear-gradient(135deg, var(--bg-clr) 0%, rgba(255, 204, 0, 0.03) 100%);
+    border-bottom-color: #444;
 }
 
-body:has(#theme-toggle:checked) .filter-bar {
+body:has(#theme-toggle:checked) .primary-filters {
     background: rgba(26, 26, 26, 0.8);
+    border-color: #444;
+}
+
+body:has(#theme-toggle:checked) .filter-category {
+    background: rgba(255, 255, 255, 0.03);
     border-color: #333;
+}
+
+body:has(#theme-toggle:checked) .filter-pill {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: #444;
+}
+
+body:has(#theme-toggle:checked) .filter-pill:hover {
+    background: rgba(255, 204, 0, 0.15);
+    border-color: var(--accent-clr);
+}
+
+body:has(#theme-toggle:checked) .secondary-filters {
+    background: rgba(255, 255, 255, 0.02);
+    border-color: #333;
+}
+
+body:has(#theme-toggle:checked) .future-filters {
+    background: rgba(128, 128, 128, 0.02);
+    border-color: #444;
+}
+
+body:has(#theme-toggle:checked) .active-filters-section {
+    background: rgba(255, 204, 0, 0.08);
+    border-color: #666;
+}
+
+body:has(#theme-toggle:checked) .filter-logic-indicator {
+    background: rgba(26, 26, 26, 0.8);
+    border-color: #555;
+}
+
+body:has(#theme-toggle:checked) .clear-all-btn {
+    border-color: var(--accent-clr);
+    color: var(--accent-clr);
+}
+
+body:has(#theme-toggle:checked) .clear-all-btn:hover {
+    background: var(--accent-clr);
+    color: #121212;
 }
 
 body:has(#theme-toggle:checked) .search-input,
 body:has(#theme-toggle:checked) .filter-select {
-    border-color: #333;
+    border-color: #444;
     background: #2a2a2a;
 }
 
 body:has(#theme-toggle:checked) .privacy-toggle {
     background: rgba(255, 255, 255, 0.05);
-    border-color: #333;
-}
-
-body:has(#theme-toggle:checked) .advanced-filters {
-    background: rgba(255, 255, 255, 0.02);
     border-color: #444;
 }
 
 body:has(#theme-toggle:checked) .date-input {
     background: #2a2a2a;
-    border-color: #333;
+    border-color: #444;
 }
 
 /* Enhanced Responsive Design for New Filter Interface */
