@@ -693,6 +693,108 @@ body:has(#theme-toggle:checked) .date-input {
     border-color: #333;
 }
 
+/* Responsive Filter Bar Design */
+@media (max-width: 768px) {
+    .filters-section {
+        padding: 15px 0;
+    }
+
+    .filters-container {
+        padding: 0 10px;
+    }
+
+    .filter-bar {
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px;
+        align-items: stretch;
+    }
+
+    .search-container {
+        min-width: unset;
+        width: 100%;
+    }
+
+    .filter-controls {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .filter-group {
+        min-width: unset;
+    }
+
+    .privacy-filter {
+        grid-column: 1 / -1;
+        align-items: center;
+    }
+
+    .privacy-toggle {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .privacy-btn {
+        flex: 1;
+        text-align: center;
+    }
+
+    .advanced-filters {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px 16px;
+    }
+
+    .date-inputs-placeholder {
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .date-input {
+        width: 100%;
+    }
+
+    .filter-chip {
+        font-size: 0.8rem;
+        padding: 4px 8px;
+    }
+}
+
+@media (max-width: 480px) {
+    .filter-controls {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .filter-bar {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .search-input {
+        padding: 10px 12px 10px 36px;
+        font-size: 0.95rem;
+    }
+
+    .search-icon {
+        left: 12px;
+        font-size: 0.9rem;
+    }
+
+    .filter-select {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+    }
+
+    .privacy-btn {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+}
+
 /* Main projects section */
 .projects-main {
     padding: 40px 20px;
