@@ -137,10 +137,91 @@
         </a> 
     </header>
 
-    <!-- Filters placeholder for future implementation -->
-    <div id="filters" class="filters-container">
-        <!-- Filter controls will be implemented in later phases -->
-    </div>
+    <!-- Dynamic Filters Section -->
+    <section class="filters-section">
+        <div class="filters-container">
+            <!-- Search and Main Filters -->
+            <div class="filter-bar">
+                <div class="search-container">
+                    <label for="searchInput" class="sr-only">Search projects</label>
+                    <input type="text" id="searchInput" class="search-input" placeholder="Search projects..." aria-label="Search projects by title, description, or keywords">
+                    <i class="fas fa-search search-icon" aria-hidden="true"></i>
+                </div>
+
+                <div class="filter-controls">
+                    <div class="filter-group">
+                        <label for="disciplineFilter" class="filter-label">Discipline</label>
+                        <select id="disciplineFilter" class="filter-select" aria-label="Filter by discipline">
+                            <option value="">All Disciplines</option>
+                            <option value="AI/ML">AI/ML</option>
+                            <option value="Computer Vision">Computer Vision</option>
+                            <option value="Robotics">Robotics</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="AR/VR">AR/VR</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="industryFilter" class="filter-label">Industry</label>
+                        <select id="industryFilter" class="filter-select" aria-label="Filter by industry">
+                            <option value="">All Industries</option>
+                            <option value="Healthcare">Healthcare</option>
+                            <option value="Surgery">Surgery</option>
+                            <option value="Metrology">Metrology</option>
+                            <option value="Agriculture">Agriculture</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label for="affiliationFilter" class="filter-label">Institution</label>
+                        <select id="affiliationFilter" class="filter-select" aria-label="Filter by institution">
+                            <option value="">All Institutions</option>
+                            <option value="Imperial College London">Imperial College London</option>
+                            <option value="Bournemouth University">Bournemouth University</option>
+                            <option value="Renishaw PLC">Renishaw PLC</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Privacy Filter Toggle -->
+                <div class="privacy-filter">
+                    <span class="filter-label">Privacy</span>
+                    <div class="privacy-toggle" role="radiogroup" aria-label="Filter by privacy type">
+                        <button type="button" class="privacy-btn active" data-type="all" role="radio" aria-checked="true" aria-label="Show all projects">All</button>
+                        <button type="button" class="privacy-btn" data-type="public" role="radio" aria-checked="false" aria-label="Show public projects only">Public</button>
+                        <button type="button" class="privacy-btn" data-type="nda" role="radio" aria-checked="false" aria-label="Show NDA-protected projects only">NDA</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Future placeholders for date range and sorting -->
+            <div class="advanced-filters">
+                <div class="filter-group date-range-placeholder">
+                    <label class="filter-label">Date Range</label>
+                    <div class="date-inputs-placeholder">
+                        <input type="date" id="startDate" class="date-input" placeholder="Start Date" aria-label="Filter by start date" disabled>
+                        <span class="date-separator">to</span>
+                        <input type="date" id="endDate" class="date-input" placeholder="End Date" aria-label="Filter by end date" disabled>
+                    </div>
+                </div>
+
+                <div class="filter-group sort-placeholder">
+                    <label for="sortFilter" class="filter-label">Sort By</label>
+                    <select id="sortFilter" class="filter-select" aria-label="Sort projects" disabled>
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="title">Title A-Z</option>
+                        <option value="institution">Institution</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Active Filters Display (Chips) -->
+            <div class="active-filters" id="activeFilters" aria-live="polite" aria-label="Active filters">
+                <!-- Filter chips will be dynamically added here -->
+            </div>
+        </div>
+    </section>
 
     <!-- Main project grid section -->
     <main class="projects-main">
@@ -207,7 +288,7 @@
                         <span class="tag">●●●●●●●</span>
                         <span class="tag">●●●●●●●●●●</span>
                     </div>
-                    <p class="summary">●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●</p>
+                    <p class="summary">●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●��●●●●●●</p>
                 </div>
             </div>
 
@@ -225,7 +306,7 @@
                         <span class="tag">●●●●●●●●</span>
                         <span class="tag">●●●●●●●●●●●</span>
                     </div>
-                    <p class="summary">●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●</p>
+                    <p class="summary">●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●��●●●●●●●●●●●●●●●●●●●●●●●</p>
                 </div>
             </div>
         </div>
