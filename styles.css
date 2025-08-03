@@ -1262,6 +1262,396 @@ body:has(#theme-toggle:checked) .date-input {
     }
 }
 
+/* ===== NDA ACCESS SYSTEM STYLING ===== */
+
+/* Interactive Letter 'a' Styling */
+.nda-letter {
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-block;
+    color: var(--text-clr);
+    border-radius: 3px;
+    padding: 0 1px;
+}
+
+.nda-letter:hover {
+    color: var(--accent-clr);
+    background: rgba(255, 153, 0, 0.1);
+    transform: scale(1.05);
+}
+
+.nda-letter:focus {
+    outline: 2px solid var(--accent-clr);
+    outline-offset: 2px;
+}
+
+/* Lock Animation for NDA Letters */
+.nda-letter.locked::after {
+    content: "🔒";
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    font-size: 0.6rem;
+    animation: ndaPulse 2s infinite;
+    z-index: 1;
+}
+
+.nda-letter.unlocked::after {
+    content: "🔓";
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    font-size: 0.6rem;
+    animation: ndaUnlock 0.6s ease-out;
+    z-index: 1;
+}
+
+@keyframes ndaPulse {
+    0%, 100% {
+        opacity: 0.7;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+@keyframes ndaUnlock {
+    0% {
+        opacity: 0;
+        transform: scale(0) rotate(-45deg);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.2) rotate(0deg);
+    }
+    100% {
+        opacity: 0.9;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* NDA Modal Styling */
+.nda-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.nda-modal.show {
+    display: flex;
+    opacity: 1;
+}
+
+.nda-modal-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+}
+
+.nda-modal-container {
+    position: relative;
+    max-width: 500px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    z-index: 10001;
+    animation: ndaModalSlideIn 0.4s ease-out;
+}
+
+@keyframes ndaModalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.nda-modal-content {
+    background: var(--bg-clr);
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    border: 2px solid var(--accent-clr);
+    overflow: hidden;
+}
+
+/* Modal Header */
+.nda-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 24px;
+    background: linear-gradient(135deg, var(--accent-clr) 0%, #e68a00 100%);
+    color: white;
+}
+
+.nda-modal-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.nda-lock-icon {
+    font-size: 1.1rem;
+    animation: ndaLockPulse 1.5s infinite;
+}
+
+@keyframes ndaLockPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.nda-modal-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background 0.3s ease;
+}
+
+.nda-modal-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Modal Body */
+.nda-modal-body {
+    padding: 32px 24px;
+}
+
+.nda-modal-description {
+    text-align: center;
+    color: var(--text-clr);
+    margin: 0 0 24px 0;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* NDA Form Styling */
+.nda-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* OTP-Style Code Container */
+.nda-code-container {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 auto;
+}
+
+.nda-digit-input {
+    width: 50px;
+    height: 60px;
+    border: 3px solid rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-clr);
+    background: var(--bg-clr);
+    transition: all 0.3s ease;
+    caret-color: var(--accent-clr);
+}
+
+.nda-digit-input:focus {
+    outline: none;
+    border-color: var(--accent-clr);
+    box-shadow: 0 0 0 3px rgba(255, 153, 0, 0.2);
+    transform: scale(1.05);
+}
+
+.nda-digit-input.filled {
+    border-color: var(--accent-clr);
+    background: rgba(255, 153, 0, 0.1);
+}
+
+.nda-digit-input.error {
+    border-color: #e74c3c;
+    background: rgba(231, 76, 60, 0.1);
+    animation: ndaShake 0.6s ease-in-out;
+}
+
+@keyframes ndaShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+/* Error and Success Messages */
+.nda-error,
+.nda-success {
+    display: none;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-weight: 500;
+    text-align: center;
+    animation: ndaMessageSlideIn 0.3s ease-out;
+}
+
+@keyframes ndaMessageSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.nda-error.show,
+.nda-success.show {
+    display: flex;
+}
+
+.nda-error {
+    background: rgba(231, 76, 60, 0.1);
+    color: #e74c3c;
+    border: 1px solid rgba(231, 76, 60, 0.3);
+}
+
+.nda-success {
+    background: rgba(46, 204, 113, 0.1);
+    color: #27ae60;
+    border: 1px solid rgba(46, 204, 113, 0.3);
+}
+
+/* Form Actions */
+.nda-form-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.nda-submit-btn,
+.nda-clear-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 140px;
+    justify-content: center;
+}
+
+.nda-submit-btn {
+    background: var(--accent-clr);
+    color: white;
+}
+
+.nda-submit-btn:enabled:hover {
+    background: #e68a00;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 153, 0, 0.3);
+}
+
+.nda-submit-btn:disabled {
+    background: rgba(0, 0, 0, 0.2);
+    color: rgba(0, 0, 0, 0.4);
+    cursor: not-allowed;
+}
+
+.nda-clear-btn {
+    background: transparent;
+    color: var(--text-clr);
+    border: 2px solid rgba(0, 0, 0, 0.2);
+}
+
+.nda-clear-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Help Text */
+.nda-help-text {
+    margin-top: 16px;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-clr);
+}
+
+.nda-help-text p {
+    margin: 0 0 8px 0;
+    font-size: 0.9rem;
+    color: var(--industry-clr);
+}
+
+.nda-help-text p:last-child {
+    margin-bottom: 0;
+}
+
+.nda-help-text code {
+    background: var(--accent-clr);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-weight: 600;
+}
+
+/* Enhanced NDA Card Styling */
+.entry-card.nda-gated.unlocked {
+    border-color: #27ae60;
+    box-shadow: 0 0 20px rgba(39, 174, 96, 0.3);
+}
+
+.entry-card.nda-gated.unlocked::before {
+    content: "🔓 UNLOCKED";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: #27ae60;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    z-index: 15;
+}
+
+.entry-card.nda-gated.unlocked .overlay {
+    display: none;
+}
+
+.entry-card.nda-gated.unlocked .blurred {
+    filter: none;
+    -webkit-filter: none;
+}
+
 /* Main projects section */
 .projects-main {
     padding: 40px 20px;
