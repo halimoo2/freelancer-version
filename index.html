@@ -368,12 +368,22 @@
         </div>
     </div>
 
-    <div class="logo"><strong>rantilini</strong></div>
-    <div class="menu">
-        <nav>
-            <a class="nav-link" href="#contact" data-upper="CONTACT">Contact</a>
-        </nav>
-    </div>
+    <!-- Site Navigation & Logo -->
+    <nav class="site-nav" role="navigation">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="#" class="logo-link" aria-label="Rantilini homepage">
+                    <strong>rantilini</strong>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <a class="nav-link" href="#contact" aria-label="Contact section">
+                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                    Contact
+                </a>
+            </div>
+        </div>
+    </nav>
 
     <!-- Theme toggle -->
     <input type="checkbox" id="theme-toggle" class="theme-toggle" hidden>
@@ -382,28 +392,75 @@
         <i class="fas fa-sun"></i>
     </label>
 
-    <header>
-        <label for="toggle-input" class="toggle-label">
-            <h1>
-                <span class="full-name">
-                    R<span class="nda-letter" data-letter="a" tabindex="0" role="button" aria-label="Click to access NDA-protected content">a</span>ntilini S. S<span class="nda-letter" data-letter="a" tabindex="0" role="button" aria-label="Click to access NDA-protected content">a</span>m<span class="nda-letter" data-letter="a" tabindex="0" role="button" aria-label="Click to access NDA-protected content">a</span>r<span class="nda-letter" data-letter="a" tabindex="0" role="button" aria-label="Click to access NDA-protected content">a</span>tung<span class="nda-letter" data-letter="a" tabindex="0" role="button" aria-label="Click to access NDA-protected content">a</span>
-                </span>
-                <span class="short-name">
-                    R<span class="nda-letter" data-letter="a" tabindex="0" role="button" aria-label="Click to access NDA-protected content">a</span>ntilini S.
-                </span>
-                <span class="shortest-name">
-                    R<span class="nda-letter" data-letter="a" tabindex="0" role="button" aria-label="Click to access NDA-protected content">a</span>ntilini
-                </span>
-            </h1>
-        </label>
-        <input type="checkbox" id="toggle-input" class="toggle-checkbox" />
-        <span id="fold-down">
-            <input type="text" id="secure-input" maxlength="15" placeholder="Unlock Full CV with Share Code" 
-                   title="Unlock Full CV with Share Code" />
-            <button type="button" class="icon-button">
-                <i class="fas fa-lock"></i>
-            </button>
-        </span>
+    <!-- About Modal -->
+    <div id="aboutModal" class="about-modal" role="dialog" aria-labelledby="aboutModalTitle" aria-describedby="aboutModalContent" aria-hidden="true">
+        <div class="about-modal-backdrop" aria-hidden="true"></div>
+        <div class="about-modal-container">
+            <div class="about-modal-content">
+                <div class="about-modal-header">
+                    <h2 id="aboutModalTitle" class="about-modal-title">
+                        <i class="fas fa-info-circle" aria-hidden="true"></i>
+                        About This Portfolio
+                    </h2>
+                    <button type="button" class="about-modal-close" aria-label="Close about modal">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="about-modal-body">
+                    <div id="aboutModalContent" class="about-content">
+                        <div class="about-section">
+                            <h3>Interactive Portfolio Experience</h3>
+                            <p>Welcome to my interactive portfolio showcasing research, engineering, and design projects across AI/ML, robotics, computer vision, and electronics.</p>
+                        </div>
+
+                        <div class="about-section">
+                            <h3>NDA-Protected Content</h3>
+                            <p>Some projects contain confidential work requiring NDA access. Look for the <i class="fas fa-lock" aria-hidden="true"></i> lock icons throughout the site to unlock protected content.</p>
+                            <div class="demo-code-info">
+                                <p><strong>Demo Access:</strong> Use code <code>123456</code> to explore NDA features.</p>
+                            </div>
+                        </div>
+
+                        <div class="about-section">
+                            <h3>Project Filtering</h3>
+                            <p>Use the comprehensive filter system below to explore projects by discipline, industry, institution, and privacy type. The interface supports multi-select filtering with real-time results.</p>
+                        </div>
+
+                        <div class="about-section">
+                            <h3>Responsive Design</h3>
+                            <p>This portfolio is designed to work seamlessly across all devices, from mobile phones to large desktop displays, maintaining accessibility and usability standards.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header Section -->
+    <header class="main-header" role="banner">
+        <div class="header-content">
+            <div class="header-title-section">
+                <h1 class="main-title">
+                    <span class="full-name">
+                        R<span class="nda-letter" data-letter="a" tabindex="0" role="button" aria-label="Click to access NDA-protected content">a</span>ntilini S. S<span class="nda-letter" data-letter="a" tabindex="0" role="button" aria-label="Click to access NDA-protected content">a</span>m<span class="nda-letter" data-letter="a" tabindex="0" role="button" aria-label="Click to access NDA-protected content">a</span>r<span class="nda-letter" data-letter="a" tabindex="0" role="button" aria-label="Click to access NDA-protected content">a</span>tung<span class="nda-letter" data-letter="a" tabindex="0" role="button" aria-label="Click to access NDA-protected content">a</span>
+                    </span>
+                    <span class="short-name">
+                        R<span class="nda-letter" data-letter="a" tabindex="0" role="button" aria-label="Click to access NDA-protected content">a</span>ntilini S.
+                    </span>
+                    <span class="shortest-name">
+                        R<span class="nda-letter" data-letter="a" tabindex="0" role="button" aria-label="Click to access NDA-protected content">a</span>ntilini
+                    </span>
+                </h1>
+                <button type="button" class="info-popup-trigger" aria-label="Learn more about this portfolio" title="About this portfolio">
+                    <img src="assets/images/info_popup_icon.svg" alt="Information" class="info-icon" />
+                    <span class="info-text">About</span>
+                </button>
+            </div>
+
+            <p class="header-description">
+                Researcher <span class="pipe">|</span> Engineer <span class="pipe">|</span> Designer
+            </p>
+        </div>
         <div class="discipline-tape">
             <p>
                 <input type="checkbox" id="disc-rob" class="discipline-toggle" hidden>
