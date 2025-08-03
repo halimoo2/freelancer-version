@@ -1,0 +1,50 @@
+# Docker Compose configuration for local development
+version: '3.8'
+
+services:
+  portfolio-backend:
+    build: .
+    ports:
+      - "8080:7860"
+    environment:
+      - DEBUG=true
+      - HOST=0.0.0.0
+      - PORT=7860
+      - DATABASE_URL=sqlite:///./portfolio.db
+      - SECRET_KEY=dev-secret-key-change-in-production
+      - CORS_ORIGINS=["*"]
+      - RATE_LIMIT_ATTEMPTS=10
+      - RATE_LIMIT_WINDOW=300
+      - RATE_LIMIT_LOCKOUT=600
+    volumes:
+      - ./data:/app/data
+      - ./media:/app/media
+      - ./logs:/app/logs
+      - ./portfolio.db:/app/portfolio.db
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7860/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Optional: Add a reverse proxy for HTTPS in production
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - portfolio-backend
+    restart: unless-stopped
+    profiles:
+      - production
+
+volumes:
+  portfolio_data:
+  portfolio_media:
+  portfolio_logs:
