@@ -290,34 +290,65 @@ class NDAAccessSystem {
         }
     }
     
-    validateCode() {
+    async validateCode() {
         console.log(`Validating code: ${this.currentCode}`);
-        
-        if (this.currentCode === this.correctCode) {
-            this.authenticate();
-        } else {
-            this.showError();
-            
-            // Clear and focus first input after brief delay
+
+        try {
+            // Call backend API for authentication
+            const response = await fetch('/api/auth/nda', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    code: this.currentCode
+                })
+            });
+
+            const data = await response.json();
+
+            if (response.ok && data.success) {
+                this.authenticate(data);
+            } else {
+                this.showError(data.message || 'Invalid code. Please try again.');
+
+                // Clear and focus first input after brief delay
+                setTimeout(() => {
+                    this.clearCode();
+                }, 1500);
+            }
+        } catch (error) {
+            console.error('Authentication error:', error);
+            this.showError('Authentication service unavailable. Please try again later.');
+
             setTimeout(() => {
                 this.clearCode();
             }, 1500);
         }
     }
-    
-    authenticate() {
+
+    authenticate(authData) {
         this.isAuthenticated = true;
-        this.showSuccess();
-        
+        this.authToken = authData.token;
+        this.authExpiry = authData.expires_at;
+
+        // Store token in localStorage for persistence
+        if (authData.token) {
+            localStorage.setItem('nda_token', authData.token);
+            localStorage.setItem('nda_expires', authData.expires_at);
+        }
+
+        this.showSuccess(authData.message || 'Access granted! NDA-protected content is now unlocked.');
+
         // Update visual states
         this.updateLockState();
         this.unlockNDACards();
-        
+
         // Auto-close modal after success
         setTimeout(() => {
             this.closeModal();
         }, 2000);
-        
+
         console.log('NDA authentication successful');
     }
     
