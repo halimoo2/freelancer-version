@@ -143,6 +143,231 @@
         </div>
     </div>
 
+    <!-- Project Detail View Modal -->
+    <div id="projectDetailModal" class="project-detail-modal" role="dialog" aria-labelledby="projectDetailTitle" aria-describedby="projectDetailContent" aria-hidden="true">
+        <div class="project-detail-backdrop" aria-hidden="true"></div>
+        <div class="project-detail-container">
+            <div class="project-detail-content">
+                <!-- Modal Header -->
+                <div class="project-detail-header">
+                    <button type="button" class="project-detail-back" aria-label="Back to projects grid">
+                        <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                        <span>Back to Projects</span>
+                    </button>
+                    <button type="button" class="project-detail-close" aria-label="Close project details">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <!-- Project Detail Body -->
+                <div id="projectDetailContent" class="project-detail-body">
+                    <!-- Project Title Section -->
+                    <div class="project-title-section">
+                        <div class="project-title-container">
+                            <h1 id="projectDetailTitle" class="project-title">Project Title</h1>
+                            <div class="project-badges">
+                                <!-- NDA Badge (conditionally shown) -->
+                                <span class="nda-access-badge" style="display: none;">
+                                    <i class="fas fa-unlock" aria-hidden="true"></i>
+                                    NDA Access Granted
+                                </span>
+                            </div>
+                        </div>
+                        <div class="project-meta-summary">
+                            <span class="project-date-range">Jan 2022 – May 2023</span>
+                            <span class="project-status">Completed</span>
+                        </div>
+                    </div>
+
+                    <!-- Main Content Grid -->
+                    <div class="project-main-content">
+                        <!-- Left Column: Media and Summary -->
+                        <div class="project-left-column">
+                            <!-- Media Section -->
+                            <section class="project-media-section" aria-labelledby="mediaSectionTitle">
+                                <h2 id="mediaSectionTitle" class="section-title">Project Media</h2>
+                                <div class="media-container">
+                                    <div class="media-viewer">
+                                        <div class="media-placeholder active" data-media-type="image">
+                                            <img src="https://via.placeholder.com/600x400/4A7CB2/ffffff?text=Project+Image" alt="Project media" class="media-image">
+                                        </div>
+                                        <div class="media-placeholder" data-media-type="video">
+                                            <div class="video-placeholder">
+                                                <i class="fas fa-play-circle" aria-hidden="true"></i>
+                                                <p>Video Demo</p>
+                                            </div>
+                                        </div>
+                                        <div class="media-placeholder" data-media-type="3d">
+                                            <div class="threejs-placeholder">
+                                                <i class="fas fa-cube" aria-hidden="true"></i>
+                                                <p>3D Model Viewer</p>
+                                                <span class="coming-soon">Coming Soon</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="media-controls">
+                                        <button type="button" class="media-btn active" data-media="image" aria-label="View project image">
+                                            <i class="fas fa-image" aria-hidden="true"></i>
+                                            Image
+                                        </button>
+                                        <button type="button" class="media-btn" data-media="video" aria-label="View project video">
+                                            <i class="fas fa-video" aria-hidden="true"></i>
+                                            Video
+                                        </button>
+                                        <button type="button" class="media-btn" data-media="3d" aria-label="View 3D model">
+                                            <i class="fas fa-cube" aria-hidden="true"></i>
+                                            3D Model
+                                        </button>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Project Summary -->
+                            <section class="project-summary-section" aria-labelledby="summarySectionTitle">
+                                <h2 id="summarySectionTitle" class="section-title">Project Summary</h2>
+                                <div class="project-summary">
+                                    <p>This is a comprehensive project summary that provides detailed insights into the goals, methodology, and outcomes of the work. The summary will be populated with actual project content from the data model.</p>
+                                    <p>Additional paragraphs can provide more context about the technical challenges, innovative solutions, and impact of the project on the target industry or research field.</p>
+                                </div>
+                            </section>
+                        </div>
+
+                        <!-- Right Column: Metadata and Details -->
+                        <div class="project-right-column">
+                            <!-- Disciplines and Industries -->
+                            <section class="project-tags-section" aria-labelledby="tagsSectionTitle">
+                                <h2 id="tagsSectionTitle" class="section-title">Disciplines & Industries</h2>
+                                <div class="project-tags-container">
+                                    <div class="tag-group">
+                                        <h3 class="tag-group-title">Disciplines</h3>
+                                        <div class="tag-list disciplines-tags">
+                                            <span class="project-tag discipline-tag">AI/ML</span>
+                                            <span class="project-tag discipline-tag">Computer Vision</span>
+                                        </div>
+                                    </div>
+                                    <div class="tag-group">
+                                        <h3 class="tag-group-title">Industries</h3>
+                                        <div class="tag-list industries-tags">
+                                            <span class="project-tag industry-tag">Healthcare</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Affiliate Institutions -->
+                            <section class="project-institutions-section" aria-labelledby="institutionsSectionTitle">
+                                <h2 id="institutionsSectionTitle" class="section-title">Affiliate Institutions</h2>
+                                <div class="institutions-container">
+                                    <div class="institution-card">
+                                        <div class="institution-logo">
+                                            <img src="https://via.placeholder.com/80x80/4A7CB2/ffffff?text=LOGO" alt="Institution logo" class="logo-image">
+                                        </div>
+                                        <div class="institution-info">
+                                            <h3 class="institution-name">Imperial College London</h3>
+                                            <div class="institution-details">
+                                                <span class="institution-country">
+                                                    <img src="https://flagcdn.com/w20/gb.png" alt="United Kingdom flag" class="country-flag">
+                                                    United Kingdom
+                                                </span>
+                                                <a href="https://www.imperial.ac.uk" target="_blank" rel="noopener noreferrer" class="institution-link">
+                                                    <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                                                    Visit Website
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Skills and Toolsets -->
+                            <section class="project-skills-section" aria-labelledby="skillsSectionTitle">
+                                <h2 id="skillsSectionTitle" class="section-title">Skills & Toolsets</h2>
+                                <div class="skills-container">
+                                    <div class="skill-category">
+                                        <h3 class="skill-category-title">Programming Languages</h3>
+                                        <div class="skill-tags">
+                                            <span class="skill-tag">Python</span>
+                                            <span class="skill-tag">JavaScript</span>
+                                            <span class="skill-tag">C++</span>
+                                        </div>
+                                    </div>
+                                    <div class="skill-category">
+                                        <h3 class="skill-category-title">Frameworks & Tools</h3>
+                                        <div class="skill-tags">
+                                            <span class="skill-tag">TensorFlow</span>
+                                            <span class="skill-tag">OpenCV</span>
+                                            <span class="skill-tag">React</span>
+                                        </div>
+                                    </div>
+                                    <div class="skill-category">
+                                        <h3 class="skill-category-title">Hardware</h3>
+                                        <div class="skill-tags">
+                                            <span class="skill-tag">Raspberry Pi</span>
+                                            <span class="skill-tag">Arduino</span>
+                                            <span class="skill-tag">Custom PCB</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- External Links -->
+                            <section class="project-links-section" aria-labelledby="linksSectionTitle">
+                                <h2 id="linksSectionTitle" class="section-title">External Links</h2>
+                                <div class="external-links-container">
+                                    <a href="#" class="external-link github-link" target="_blank" rel="noopener noreferrer">
+                                        <div class="link-icon">
+                                            <i class="fab fa-github" aria-hidden="true"></i>
+                                        </div>
+                                        <div class="link-info">
+                                            <span class="link-title">GitHub Repository</span>
+                                            <span class="link-description">View source code and documentation</span>
+                                        </div>
+                                        <i class="fas fa-external-link-alt link-arrow" aria-hidden="true"></i>
+                                    </a>
+
+                                    <a href="#" class="external-link demo-link" target="_blank" rel="noopener noreferrer">
+                                        <div class="link-icon">
+                                            <i class="fas fa-play-circle" aria-hidden="true"></i>
+                                        </div>
+                                        <div class="link-info">
+                                            <span class="link-title">Live Demo</span>
+                                            <span class="link-description">Try the interactive demonstration</span>
+                                        </div>
+                                        <i class="fas fa-external-link-alt link-arrow" aria-hidden="true"></i>
+                                    </a>
+
+                                    <a href="#" class="external-link publication-link" target="_blank" rel="noopener noreferrer">
+                                        <div class="link-icon">
+                                            <i class="fas fa-file-alt" aria-hidden="true"></i>
+                                        </div>
+                                        <div class="link-info">
+                                            <span class="link-title">Research Publication</span>
+                                            <span class="link-description">Read the academic paper</span>
+                                        </div>
+                                        <i class="fas fa-external-link-alt link-arrow" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+
+                    <!-- NDA-Protected Content Overlay -->
+                    <div class="nda-protected-overlay" style="display: none;">
+                        <div class="nda-protected-content">
+                            <i class="fas fa-lock nda-protected-icon" aria-hidden="true"></i>
+                            <h2 class="nda-protected-title">This content is protected</h2>
+                            <p class="nda-protected-message">Please enter an NDA code to view this project's detailed information.</p>
+                            <button type="button" class="nda-unlock-btn">
+                                <i class="fas fa-unlock" aria-hidden="true"></i>
+                                Enter NDA Code
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="logo"><strong>rantilini</strong></div>
     <div class="menu">
         <nav>
@@ -453,7 +678,7 @@
                         <span class="tag">●●●●●●●</span>
                         <span class="tag">●●●●●●●●●●</span>
                     </div>
-                    <p class="summary">●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●��●●●●●●</p>
+                    <p class="summary">●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●���●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●��●●●●●●</p>
                 </div>
             </div>
 
