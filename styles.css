@@ -799,14 +799,65 @@ div {
     font-size: 0.9rem;
 }
 
-/* Active Filters (Chips) */
+/* Active Filters Section */
+.active-filters-section {
+    background: rgba(255, 153, 0, 0.05);
+    border: 2px solid rgba(255, 153, 0, 0.2);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.active-filters-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.filter-logic-indicator {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 153, 0, 0.3);
+}
+
+.logic-text {
+    font-size: 0.9rem;
+    color: var(--text-clr);
+    font-weight: 500;
+}
+
+.logic-formula {
+    font-size: 0.9rem;
+    color: var(--accent-clr);
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+}
+
+/* Active Filters Display */
 .active-filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 8px;
-    min-height: 32px;
+    gap: 10px;
+    min-height: 40px;
     align-items: center;
+}
+
+.no-filters-message {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--industry-clr);
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+.no-filters-message i {
+    font-size: 1rem;
+    opacity: 0.7;
 }
 
 .filter-chip {
