@@ -496,34 +496,49 @@
         </a> 
     </header>
 
-    <!-- Dynamic Filters Section -->
+    <!-- Enhanced Filters Section -->
     <section class="filters-section" role="region" aria-label="Project Filters">
         <div class="filters-container">
-            <!-- Primary Filter Controls -->
-            <div class="primary-filters">
-                <div class="filter-header">
-                    <h2 class="filter-title">Filter Projects</h2>
-                    <button type="button" class="clear-all-btn" id="clearAllFilters" aria-label="Clear all active filters">
-                        <i class="fas fa-times" aria-hidden="true"></i>
-                        Clear All
-                    </button>
-                </div>
+            <!-- Filter Header -->
+            <div class="filter-header">
+                <h2 class="filter-title">
+                    <i class="fas fa-filter" aria-hidden="true"></i>
+                    Filter Projects
+                </h2>
+                <button type="button" class="clear-all-btn" id="clearAllFilters" aria-label="Clear all active filters">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                    Clear All
+                </button>
+            </div>
 
-                <!-- Search Filter -->
-                <div class="search-filter-group">
-                    <div class="search-container">
-                        <label for="searchInput" class="filter-section-label">Search Projects</label>
+            <!-- Primary Search Bar -->
+            <div class="primary-search-section">
+                <div class="search-container">
+                    <label for="searchInput" class="search-label">Search Projects</label>
+                    <div class="search-input-wrapper">
                         <input type="text" id="searchInput" class="search-input" placeholder="Search by title, description, or keywords..." aria-label="Search projects by title, description, or keywords">
                         <i class="fas fa-search search-icon" aria-hidden="true"></i>
                     </div>
                 </div>
+            </div>
 
-                <!-- Main Filter Categories -->
-                <div class="main-filter-categories">
-                    <!-- Disciplines Filter (Multi-select) -->
-                    <div class="filter-category">
-                        <h3 class="filter-section-label">Disciplines</h3>
-                        <p class="filter-description">Select one or more disciplines (required for filtering)</p>
+            <!-- Collapsible Filter Categories -->
+            <div class="filter-categories-grid">
+                <!-- Disciplines Category -->
+                <div class="filter-category-card">
+                    <button type="button" class="category-toggle" aria-expanded="true" aria-controls="disciplines-content" data-category="disciplines">
+                        <div class="category-header">
+                            <div class="category-info">
+                                <i class="fas fa-cog category-icon" aria-hidden="true"></i>
+                                <div class="category-text">
+                                    <h3 class="category-title">Disciplines</h3>
+                                    <p class="category-description">Select technical disciplines</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down category-chevron" aria-hidden="true"></i>
+                        </div>
+                    </button>
+                    <div id="disciplines-content" class="category-content" aria-hidden="false">
                         <div class="filter-pills-container" role="group" aria-labelledby="disciplines-label">
                             <input type="checkbox" id="discipline-ai-ml" class="filter-checkbox" data-category="discipline" data-value="AI/ML">
                             <label for="discipline-ai-ml" class="filter-pill">
@@ -556,11 +571,23 @@
                             </label>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Industries Filter (Multi-select) -->
-                    <div class="filter-category">
-                        <h3 class="filter-section-label">Industries</h3>
-                        <p class="filter-description">Select one or more industries (required for filtering)</p>
+                <!-- Industries Category -->
+                <div class="filter-category-card">
+                    <button type="button" class="category-toggle" aria-expanded="true" aria-controls="industries-content" data-category="industries">
+                        <div class="category-header">
+                            <div class="category-info">
+                                <i class="fas fa-industry category-icon" aria-hidden="true"></i>
+                                <div class="category-text">
+                                    <h3 class="category-title">Industries</h3>
+                                    <p class="category-description">Select application industries</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down category-chevron" aria-hidden="true"></i>
+                        </div>
+                    </button>
+                    <div id="industries-content" class="category-content" aria-hidden="false">
                         <div class="filter-pills-container" role="group" aria-labelledby="industries-label">
                             <input type="checkbox" id="industry-healthcare" class="filter-checkbox" data-category="industry" data-value="Healthcare">
                             <label for="industry-healthcare" class="filter-pill">
@@ -588,59 +615,92 @@
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Secondary Filter Controls (Future Placeholders) -->
-            <div class="secondary-filters">
-                <h3 class="filter-section-label">Additional Filters</h3>
-                <div class="secondary-filter-row">
-                    <!-- Institution Filter -->
-                    <div class="filter-group">
-                        <label for="affiliationFilter" class="filter-label">Institution</label>
-                        <select id="affiliationFilter" class="filter-select" aria-label="Filter by institution">
-                            <option value="">All Institutions</option>
-                            <option value="Imperial College London">Imperial College London</option>
-                            <option value="Bournemouth University">Bournemouth University</option>
-                            <option value="Renishaw PLC">Renishaw PLC</option>
-                        </select>
-                    </div>
+                <!-- Additional Filters Category -->
+                <div class="filter-category-card">
+                    <button type="button" class="category-toggle" aria-expanded="false" aria-controls="additional-content" data-category="additional">
+                        <div class="category-header">
+                            <div class="category-info">
+                                <i class="fas fa-sliders-h category-icon" aria-hidden="true"></i>
+                                <div class="category-text">
+                                    <h3 class="category-title">Additional Filters</h3>
+                                    <p class="category-description">Institution, privacy, and sorting</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down category-chevron" aria-hidden="true"></i>
+                        </div>
+                    </button>
+                    <div id="additional-content" class="category-content collapsed" aria-hidden="true">
+                        <div class="additional-filters-grid">
+                            <!-- Institution Filter -->
+                            <div class="filter-control">
+                                <label for="affiliationFilter" class="filter-label">
+                                    <i class="fas fa-university" aria-hidden="true"></i>
+                                    Institution
+                                </label>
+                                <select id="affiliationFilter" class="filter-select" aria-label="Filter by institution">
+                                    <option value="">All Institutions</option>
+                                    <option value="Imperial College London">Imperial College London</option>
+                                    <option value="Bournemouth University">Bournemouth University</option>
+                                    <option value="Renishaw PLC">Renishaw PLC</option>
+                                </select>
+                            </div>
 
-                    <!-- Privacy Filter Toggle -->
-                    <div class="filter-group">
-                        <span class="filter-label">Privacy Type</span>
-                        <div class="privacy-toggle" role="radiogroup" aria-label="Filter by privacy type">
-                            <button type="button" class="privacy-btn active" data-type="all" role="radio" aria-checked="true" aria-label="Show all projects">All</button>
-                            <button type="button" class="privacy-btn" data-type="public" role="radio" aria-checked="false" aria-label="Show public projects only">Public</button>
-                            <button type="button" class="privacy-btn" data-type="nda" role="radio" aria-checked="false" aria-label="Show NDA-protected projects only">NDA</button>
+                            <!-- Privacy Filter Toggle -->
+                            <div class="filter-control">
+                                <span class="filter-label">
+                                    <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                                    Privacy Type
+                                </span>
+                                <div class="privacy-toggle" role="radiogroup" aria-label="Filter by privacy type">
+                                    <button type="button" class="privacy-btn active" data-type="all" role="radio" aria-checked="true" aria-label="Show all projects">All</button>
+                                    <button type="button" class="privacy-btn" data-type="public" role="radio" aria-checked="false" aria-label="Show public projects only">Public</button>
+                                    <button type="button" class="privacy-btn" data-type="nda" role="radio" aria-checked="false" aria-label="Show NDA-protected projects only">NDA</button>
+                                </div>
+                            </div>
+
+                            <!-- Sort Control -->
+                            <div class="filter-control">
+                                <label for="sortFilter" class="filter-label">
+                                    <i class="fas fa-sort" aria-hidden="true"></i>
+                                    Sort Order
+                                </label>
+                                <select id="sortFilter" class="filter-select" aria-label="Sort projects">
+                                    <option value="relevance">Relevance (Primary Tags First)</option>
+                                    <option value="matches">Most Tag Matches</option>
+                                    <option value="newest">Newest First</option>
+                                    <option value="oldest">Oldest First</option>
+                                    <option value="title">Title A-Z</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
-
-                    <!-- Sort Control -->
-                    <div class="filter-group">
-                        <label for="sortFilter" class="filter-label">Sort Order</label>
-                        <select id="sortFilter" class="filter-select" aria-label="Sort projects">
-                            <option value="relevance">Relevance (Primary Tags First)</option>
-                            <option value="matches">Most Tag Matches</option>
-                            <option value="newest">Newest First</option>
-                            <option value="oldest">Oldest First</option>
-                            <option value="title">Title A-Z</option>
-                        </select>
-                    </div>
                 </div>
-            </div>
 
-
-            <!-- Future Enhancement Placeholders -->
-            <div class="future-filters">
-                <h3 class="filter-section-label">Future Enhancements</h3>
-                <div class="future-filter-row">
-                    <div class="filter-group date-range-placeholder">
-                        <label class="filter-label">Date Range Filter</label>
-                        <div class="date-inputs-placeholder">
-                            <input type="date" id="startDate" class="date-input" placeholder="Start Date" aria-label="Filter by start date" disabled>
-                            <span class="date-separator">to</span>
-                            <input type="date" id="endDate" class="date-input" placeholder="End Date" aria-label="Filter by end date" disabled>
-                            <span class="placeholder-note">Coming Soon</span>
+                <!-- Future Enhancements Category -->
+                <div class="filter-category-card future-category">
+                    <button type="button" class="category-toggle" aria-expanded="false" aria-controls="future-content" data-category="future" disabled>
+                        <div class="category-header">
+                            <div class="category-info">
+                                <i class="fas fa-calendar-alt category-icon" aria-hidden="true"></i>
+                                <div class="category-text">
+                                    <h3 class="category-title">Future Enhancements</h3>
+                                    <p class="category-description">Date range filtering (coming soon)</p>
+                                </div>
+                            </div>
+                            <span class="coming-soon-badge">Coming Soon</span>
+                        </div>
+                    </button>
+                    <div id="future-content" class="category-content collapsed" aria-hidden="true">
+                        <div class="future-filters-placeholder">
+                            <div class="date-range-placeholder">
+                                <label class="filter-label">Date Range Filter</label>
+                                <div class="date-inputs-placeholder">
+                                    <input type="date" id="startDate" class="date-input" placeholder="Start Date" aria-label="Filter by start date" disabled>
+                                    <span class="date-separator">to</span>
+                                    <input type="date" id="endDate" class="date-input" placeholder="End Date" aria-label="Filter by end date" disabled>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -649,9 +709,12 @@
             <!-- Active Filters Summary -->
             <div class="active-filters-section">
                 <div class="active-filters-header">
-                    <h3 class="filter-section-label">Active Filters</h3>
+                    <h3 class="active-filters-title">
+                        <i class="fas fa-filter" aria-hidden="true"></i>
+                        Active Filters
+                    </h3>
                     <div class="filter-logic-indicator">
-                        <span class="logic-text">Showing projects that match: </span>
+                        <span class="logic-text">Showing: </span>
                         <span class="logic-formula" id="filterLogicDisplay">All Projects</span>
                     </div>
                 </div>
