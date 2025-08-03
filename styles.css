@@ -547,6 +547,91 @@ div {
     pointer-events: none;
 }
 
+/* Main Filter Categories */
+.main-filter-categories {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 20px;
+}
+
+.filter-category {
+    background: rgba(255, 255, 255, 0.3);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+/* Filter Pills Container */
+.filter-pills-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Hidden Checkbox for Pills */
+.filter-checkbox {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Filter Pill Styling */
+.filter-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    border-radius: 25px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-clr);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    user-select: none;
+    position: relative;
+}
+
+.filter-pill:hover {
+    border-color: var(--accent-clr);
+    background: rgba(255, 153, 0, 0.1);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 153, 0, 0.2);
+}
+
+/* Selected Filter Pill */
+.filter-checkbox:checked + .filter-pill {
+    background: var(--accent-clr);
+    border-color: var(--accent-clr);
+    color: white;
+    font-weight: 600;
+}
+
+.filter-checkbox:checked + .filter-pill:hover {
+    background: #e68a00;
+    border-color: #e68a00;
+}
+
+/* Pill Check Icon */
+.pill-check {
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.2s ease;
+}
+
+.filter-checkbox:checked + .filter-pill .pill-check {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Focus State for Accessibility */
+.filter-checkbox:focus + .filter-pill {
+    outline: 3px solid rgba(255, 153, 0, 0.4);
+    outline-offset: 2px;
+}
+
 /* Filter Controls Layout */
 .filter-controls {
     display: flex;
