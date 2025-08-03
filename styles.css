@@ -489,11 +489,31 @@ div {
     backdrop-filter: blur(10px);
 }
 
+/* Filter Section Labels */
+.filter-section-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-clr);
+    margin: 0 0 8px 0;
+    display: block;
+}
+
+.filter-description {
+    font-size: 0.9rem;
+    color: var(--industry-clr);
+    margin: 0 0 12px 0;
+    font-style: italic;
+}
+
+/* Search Filter Group */
+.search-filter-group {
+    margin-bottom: 24px;
+}
+
 /* Search Container */
 .search-container {
     position: relative;
-    flex: 1;
-    min-width: 250px;
+    width: 100%;
 }
 
 .search-input {
