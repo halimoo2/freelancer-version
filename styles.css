@@ -2482,6 +2482,274 @@ body:has(#theme-toggle:checked) .nda-success {
     box-shadow: 0 4px 16px rgba(255, 153, 0, 0.3);
 }
 
+/* Responsive Design for Project Detail View */
+@media (max-width: 1024px) {
+    .project-main-content {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .project-detail-body {
+        padding: 24px;
+    }
+
+    .project-title {
+        font-size: 1.8rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .project-detail-container {
+        margin: 0;
+    }
+
+    .project-detail-content {
+        margin: 0 10px;
+        border-radius: 12px;
+    }
+
+    .project-detail-header {
+        padding: 12px 16px;
+    }
+
+    .project-detail-body {
+        padding: 16px;
+        max-height: calc(100vh - 100px);
+    }
+
+    .project-title-section {
+        margin-bottom: 24px;
+        padding-bottom: 16px;
+    }
+
+    .project-title-container {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .project-title {
+        font-size: 1.5rem;
+    }
+
+    .project-meta-summary {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .project-left-column {
+        gap: 24px;
+    }
+
+    .project-right-column {
+        gap: 16px;
+    }
+
+    .project-media-section,
+    .project-summary-section,
+    .project-tags-section,
+    .project-institutions-section,
+    .project-skills-section,
+    .project-links-section {
+        padding: 16px;
+    }
+
+    .media-viewer {
+        min-height: 200px;
+    }
+
+    .media-controls {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .media-btn {
+        padding: 6px 12px;
+        font-size: 0.8rem;
+    }
+
+    .institution-card {
+        padding: 12px;
+    }
+
+    .external-link {
+        padding: 12px;
+    }
+
+    .link-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 1rem;
+    }
+
+    .nda-protected-content {
+        padding: 24px 16px;
+    }
+
+    .nda-protected-icon {
+        font-size: 2.5rem;
+        margin-bottom: 16px;
+    }
+
+    .nda-protected-title {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .project-detail-content {
+        margin: 0 5px;
+        border-radius: 8px;
+    }
+
+    .project-detail-header {
+        padding: 8px 12px;
+    }
+
+    .project-detail-back span {
+        display: none;
+    }
+
+    .project-detail-body {
+        padding: 12px;
+    }
+
+    .project-title {
+        font-size: 1.3rem;
+    }
+
+    .section-title {
+        font-size: 1.1rem;
+    }
+
+    .media-controls {
+        justify-content: center;
+    }
+
+    .media-btn {
+        flex: 1;
+        min-width: 80px;
+        justify-content: center;
+    }
+
+    .project-tags-container {
+        gap: 12px;
+    }
+
+    .institution-card {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+    }
+
+    .institution-details {
+        align-items: center;
+    }
+
+    .skills-container {
+        gap: 12px;
+    }
+
+    .external-link {
+        padding: 10px;
+    }
+
+    .link-info {
+        gap: 1px;
+    }
+
+    .link-title {
+        font-size: 0.9rem;
+    }
+
+    .link-description {
+        font-size: 0.8rem;
+    }
+}
+
+/* Dark Theme Support for Project Detail View */
+body:has(#theme-toggle:checked) .project-detail-content {
+    background: #1a1a1a;
+    border-color: #444;
+}
+
+body:has(#theme-toggle:checked) .project-detail-header {
+    background: linear-gradient(135deg, #1a1a1a 0%, rgba(255, 204, 0, 0.08) 100%);
+    border-bottom-color: #444;
+}
+
+body:has(#theme-toggle:checked) .project-detail-back:hover,
+body:has(#theme-toggle:checked) .project-detail-close:hover {
+    background: rgba(255, 204, 0, 0.15);
+}
+
+body:has(#theme-toggle:checked) .project-title-section {
+    border-bottom-color: #444;
+}
+
+body:has(#theme-toggle:checked) .project-media-section {
+    background: rgba(255, 255, 255, 0.02);
+    border-color: #333;
+}
+
+body:has(#theme-toggle:checked) .media-viewer {
+    background: #2a2a2a;
+    border-color: #333;
+}
+
+body:has(#theme-toggle:checked) .media-placeholder {
+    background: #2a2a2a;
+}
+
+body:has(#theme-toggle:checked) .media-btn {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: #444;
+}
+
+body:has(#theme-toggle:checked) .media-btn:hover {
+    background: rgba(255, 204, 0, 0.15);
+    border-color: var(--accent-clr);
+}
+
+body:has(#theme-toggle:checked) .project-summary-section,
+body:has(#theme-toggle:checked) .project-institutions-section,
+body:has(#theme-toggle:checked) .project-skills-section,
+body:has(#theme-toggle:checked) .project-links-section {
+    background: rgba(255, 255, 255, 0.02);
+    border-color: #333;
+}
+
+body:has(#theme-toggle:checked) .project-tags-section {
+    background: rgba(255, 204, 0, 0.08);
+    border-color: #555;
+}
+
+body:has(#theme-toggle:checked) .institution-card,
+body:has(#theme-toggle:checked) .external-link {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: #333;
+}
+
+body:has(#theme-toggle:checked) .institution-card:hover,
+body:has(#theme-toggle:checked) .external-link:hover {
+    border-color: var(--accent-clr);
+}
+
+body:has(#theme-toggle:checked) .skill-tag {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: #444;
+}
+
+body:has(#theme-toggle:checked) .skill-tag:hover {
+    background: rgba(255, 204, 0, 0.15);
+    border-color: var(--accent-clr);
+}
+
+body:has(#theme-toggle:checked) .nda-protected-overlay {
+    background: rgba(0, 0, 0, 0.95);
+}
+
 /* Main projects section */
 .projects-main {
     padding: 40px 20px;
