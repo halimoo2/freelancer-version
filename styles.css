@@ -795,6 +795,80 @@ body:has(#theme-toggle:checked) .date-input {
     }
 }
 
+/* Enhanced Accessibility Features */
+.filter-label[for] {
+    cursor: pointer;
+}
+
+/* High contrast focus indicators for WCAG-AA compliance */
+.search-input:focus-visible,
+.filter-select:focus-visible {
+    outline: 3px solid var(--accent-clr);
+    outline-offset: 2px;
+    border-color: var(--accent-clr);
+}
+
+.privacy-btn:focus-visible {
+    outline: 3px solid var(--accent-clr);
+    outline-offset: 2px;
+}
+
+/* Skip navigation link for keyboard users */
+.skip-to-content {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: var(--accent-clr);
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    z-index: 1000;
+    transition: top 0.3s ease;
+}
+
+.skip-to-content:focus {
+    top: 6px;
+}
+
+/* Ensure sufficient color contrast for all text */
+.filter-chip {
+    background: #d17c00; /* Darker shade for better contrast */
+}
+
+.filter-chip:hover {
+    background: #b06600;
+}
+
+/* Screen reader announcements for filter changes */
+.filter-announcement {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* Enhanced keyboard navigation */
+.filter-bar *:focus {
+    scroll-margin-top: 100px;
+}
+
+/* Improved touch targets for mobile */
+@media (max-width: 768px) {
+    .privacy-btn,
+    .filter-select,
+    .search-input {
+        min-height: 44px; /* Minimum touch target size */
+    }
+
+    .filter-chip .remove-btn {
+        min-width: 32px;
+        min-height: 32px;
+    }
+}
+
 /* Main projects section */
 .projects-main {
     padding: 40px 20px;
