@@ -12,8 +12,10 @@ class ProjectDetailSystem {
         this.currentProject = null;
         this.mediaViewers = {};
         this.isOpen = false;
-        
-        // Project data templates
+        this.apiCache = new Map();
+        this.cacheExpiry = 5 * 60 * 1000; // 5 minutes
+
+        // Legacy project data templates (fallback)
         this.projectTemplates = {
             'Project M-AI-D': {
                 title: 'Project M-AI-D',
