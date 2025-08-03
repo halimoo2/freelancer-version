@@ -272,31 +272,39 @@
                 </div>
             </div>
 
-            <!-- Future placeholders for date range and sorting -->
-            <div class="advanced-filters">
-                <div class="filter-group date-range-placeholder">
-                    <label class="filter-label">Date Range</label>
-                    <div class="date-inputs-placeholder">
-                        <input type="date" id="startDate" class="date-input" placeholder="Start Date" aria-label="Filter by start date" disabled>
-                        <span class="date-separator">to</span>
-                        <input type="date" id="endDate" class="date-input" placeholder="End Date" aria-label="Filter by end date" disabled>
-                    </div>
-                </div>
 
-                <div class="filter-group sort-placeholder">
-                    <label for="sortFilter" class="filter-label">Sort By</label>
-                    <select id="sortFilter" class="filter-select" aria-label="Sort projects" disabled>
-                        <option value="newest">Newest First</option>
-                        <option value="oldest">Oldest First</option>
-                        <option value="title">Title A-Z</option>
-                        <option value="institution">Institution</option>
-                    </select>
+            <!-- Future Enhancement Placeholders -->
+            <div class="future-filters">
+                <h3 class="filter-section-label">Future Enhancements</h3>
+                <div class="future-filter-row">
+                    <div class="filter-group date-range-placeholder">
+                        <label class="filter-label">Date Range Filter</label>
+                        <div class="date-inputs-placeholder">
+                            <input type="date" id="startDate" class="date-input" placeholder="Start Date" aria-label="Filter by start date" disabled>
+                            <span class="date-separator">to</span>
+                            <input type="date" id="endDate" class="date-input" placeholder="End Date" aria-label="Filter by end date" disabled>
+                            <span class="placeholder-note">Coming Soon</span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Active Filters Display (Chips) -->
-            <div class="active-filters" id="activeFilters" aria-live="polite" aria-label="Active filters">
-                <!-- Filter chips will be dynamically added here -->
+            <!-- Active Filters Summary -->
+            <div class="active-filters-section">
+                <div class="active-filters-header">
+                    <h3 class="filter-section-label">Active Filters</h3>
+                    <div class="filter-logic-indicator">
+                        <span class="logic-text">Showing projects that match: </span>
+                        <span class="logic-formula" id="filterLogicDisplay">All Projects</span>
+                    </div>
+                </div>
+                <div class="active-filters" id="activeFilters" aria-live="polite" aria-label="Currently active filters">
+                    <div class="no-filters-message">
+                        <i class="fas fa-filter" aria-hidden="true"></i>
+                        <span>No filters applied - showing all projects</span>
+                    </div>
+                    <!-- Active filter chips will be dynamically added here -->
+                </div>
             </div>
         </div>
     </section>
@@ -389,7 +397,7 @@
                         <span class="tag">●●●●●●●●</span>
                         <span class="tag">●●●●●●●●●●●</span>
                     </div>
-                    <p class="summary">●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●��●●●●●●●●●●●���●●●●●●●●●●●</p>
+                    <p class="summary">●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●��●●●●●●●●●●●●●●●●●●●●●●●</p>
                 </div>
             </div>
         </div>
