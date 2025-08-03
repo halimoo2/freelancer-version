@@ -74,6 +74,75 @@
     <!-- Skip navigation for accessibility -->
     <a href="#projects-grid" class="skip-to-content">Skip to main content</a>
 
+    <!-- NDA Code Entry Modal -->
+    <div id="ndaModal" class="nda-modal" role="dialog" aria-labelledby="ndaModalTitle" aria-describedby="ndaModalDesc" aria-hidden="true">
+        <div class="nda-modal-backdrop" aria-hidden="true"></div>
+        <div class="nda-modal-container">
+            <div class="nda-modal-content">
+                <!-- Modal Header -->
+                <div class="nda-modal-header">
+                    <h2 id="ndaModalTitle" class="nda-modal-title">
+                        <i class="fas fa-lock nda-lock-icon" aria-hidden="true"></i>
+                        NDA Access Required
+                    </h2>
+                    <button type="button" class="nda-modal-close" aria-label="Close NDA access form">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="nda-modal-body">
+                    <p id="ndaModalDesc" class="nda-modal-description">
+                        Enter your 6-digit NDA access code to view protected work experiences and project details.
+                    </p>
+
+                    <!-- OTP-Style Code Entry -->
+                    <form id="ndaForm" class="nda-form" novalidate>
+                        <div class="nda-code-container" role="group" aria-labelledby="ndaCodeLabel">
+                            <label id="ndaCodeLabel" class="sr-only">6-digit NDA access code</label>
+                            <input type="text" maxlength="1" pattern="[0-9]" class="nda-digit-input" data-index="0" aria-label="Digit 1 of 6" autocomplete="off">
+                            <input type="text" maxlength="1" pattern="[0-9]" class="nda-digit-input" data-index="1" aria-label="Digit 2 of 6" autocomplete="off">
+                            <input type="text" maxlength="1" pattern="[0-9]" class="nda-digit-input" data-index="2" aria-label="Digit 3 of 6" autocomplete="off">
+                            <input type="text" maxlength="1" pattern="[0-9]" class="nda-digit-input" data-index="3" aria-label="Digit 4 of 6" autocomplete="off">
+                            <input type="text" maxlength="1" pattern="[0-9]" class="nda-digit-input" data-index="4" aria-label="Digit 5 of 6" autocomplete="off">
+                            <input type="text" maxlength="1" pattern="[0-9]" class="nda-digit-input" data-index="5" aria-label="Digit 6 of 6" autocomplete="off">
+                        </div>
+
+                        <!-- Error Message -->
+                        <div id="ndaError" class="nda-error" role="alert" aria-live="polite" aria-hidden="true">
+                            <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+                            <span class="nda-error-text">Invalid code. Please try again.</span>
+                        </div>
+
+                        <!-- Success Message -->
+                        <div id="ndaSuccess" class="nda-success" role="alert" aria-live="polite" aria-hidden="true">
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
+                            <span class="nda-success-text">Access granted! NDA-protected content is now unlocked.</span>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="nda-form-actions">
+                            <button type="submit" class="nda-submit-btn" disabled>
+                                <i class="fas fa-unlock" aria-hidden="true"></i>
+                                Unlock Content
+                            </button>
+                            <button type="button" class="nda-clear-btn">
+                                <i class="fas fa-backspace" aria-hidden="true"></i>
+                                Clear
+                            </button>
+                        </div>
+
+                        <!-- Help Text -->
+                        <div class="nda-help-text">
+                            <p><strong>For demo purposes:</strong> Use code <code>123456</code> to unlock protected content.</p>
+                            <p>In production, this would validate against secure backend authentication.</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="logo"><strong>rantilini</strong></div>
     <div class="menu">
         <nav>
@@ -403,7 +472,7 @@
                         <span class="tag">●●●●●●●●</span>
                         <span class="tag">●●●●●●●●●●●</span>
                     </div>
-                    <p class="summary">●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●��●●●●●●●●●●●●●●●●●●●●●●●</p>
+                    <p class="summary">●●●●●●●●���●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●��●●●●●●●●●●●●●●●●●●●●●●●</p>
                 </div>
             </div>
         </div>
