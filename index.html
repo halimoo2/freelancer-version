@@ -102,7 +102,7 @@
                 <i class="fas fa-lock"></i>
             </button>
         </span>
-        <div class="discipline-tape"></div>
+        <div class="discipline-tape">
             <p>
                 <input type="checkbox" id="disc-rob" class="discipline-toggle" hidden>
                 <label for="disc-rob" class="discipline-link top-left-bott-right" style="--line-length: 100%;">Robotics</label>
@@ -137,6 +137,98 @@
         </a> 
     </header>
 
+    <!-- Filters placeholder for future implementation -->
+    <div id="filters" class="filters-container">
+        <!-- Filter controls will be implemented in later phases -->
+    </div>
+
+    <!-- Main project grid section -->
+    <main class="projects-main">
+        <div class="projects-grid" id="projects-grid">
+            <!-- Public project entry cards -->
+            <div class="entry-card public" role="button" tabindex="0" aria-label="Project M-AI-D details">
+                <img src="https://via.placeholder.com/300x200/4A7CB2/ffffff?text=M-AI-D" alt="Project M-AI-D Thumbnail" class="card-thumbnail">
+                <div class="card-content">
+                    <h3>Project M-AI-D</h3>
+                    <p class="date">Jan 2023 - Dec 2024</p>
+                    <p class="affiliates">Imperial College London</p>
+                    <div class="tags">
+                        <span class="tag">AI/ML</span>
+                        <span class="tag">Computer Vision</span>
+                        <span class="tag">Healthcare</span>
+                    </div>
+                    <p class="summary">MRC-funded project applying computer vision with transfer learning for lumbar spine vertebrae detection in medical imaging.</p>
+                </div>
+            </div>
+
+            <div class="entry-card public" role="button" tabindex="0" aria-label="THRILS project details">
+                <img src="https://via.placeholder.com/300x200/B04477/ffffff?text=THRILS" alt="THRILS Project Thumbnail" class="card-thumbnail">
+                <div class="card-content">
+                    <h3>THRILS</h3>
+                    <p class="date">Mar 2022 - Nov 2023</p>
+                    <p class="affiliates">Bournemouth University</p>
+                    <div class="tags">
+                        <span class="tag">AR/VR</span>
+                        <span class="tag">Surgery</span>
+                        <span class="tag">Robotics</span>
+                    </div>
+                    <p class="summary">Immersive learning platform for surgical skills using extended reality and novel force measurement technologies.</p>
+                </div>
+            </div>
+
+            <div class="entry-card public" role="button" tabindex="0" aria-label="SMART OR project details">
+                <img src="https://via.placeholder.com/300x200/FFA630/000000?text=SMART+OR" alt="SMART OR Project Thumbnail" class="card-thumbnail">
+                <div class="card-content">
+                    <h3>SMART OR</h3>
+                    <p class="date">Jun 2021 - Feb 2022</p>
+                    <p class="affiliates">Bournemouth University</p>
+                    <div class="tags">
+                        <span class="tag">Computer Vision</span>
+                        <span class="tag">Electronics</span>
+                        <span class="tag">Surgery</span>
+                    </div>
+                    <p class="summary">Automated surgical light operation using gaze-contingent eye-tracking technology with Raspberry Pi implementation.</p>
+                </div>
+            </div>
+
+            <!-- NDA-gated project entry cards -->
+            <div class="entry-card nda-gated" role="button" tabindex="0" aria-label="NDA protected project, authentication required">
+                <div class="overlay">
+                    <i class="fas fa-lock" aria-hidden="true"></i>
+                    <p>NDA required to view this work experience.</p>
+                </div>
+                <img src="https://via.placeholder.com/300x200/8FBA61/ffffff?text=Confidential" alt="Confidential Project Thumbnail" class="card-thumbnail blurred">
+                <div class="card-content blurred">
+                    <h3>Confidential Healthcare Project</h3>
+                    <p class="date">●●●● ●●●● - ●●●● ●●●●</p>
+                    <p class="affiliates">●●●●●●●●●●●●●</p>
+                    <div class="tags">
+                        <span class="tag">●●●●●●●</span>
+                        <span class="tag">●●●●●●●●●●</span>
+                    </div>
+                    <p class="summary">●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●</p>
+                </div>
+            </div>
+
+            <div class="entry-card nda-gated" role="button" tabindex="0" aria-label="NDA protected project, authentication required">
+                <div class="overlay">
+                    <i class="fas fa-lock" aria-hidden="true"></i>
+                    <p>NDA required to view this work experience.</p>
+                </div>
+                <img src="https://via.placeholder.com/300x200/4DA1A9/ffffff?text=Confidential" alt="Confidential Project Thumbnail" class="card-thumbnail blurred">
+                <div class="card-content blurred">
+                    <h3>Industrial Automation Project</h3>
+                    <p class="date">●●●● ●●●● - ●●●● ●●●●</p>
+                    <p class="affiliates">●●●●●●●●●●●●●●●●●●●</p>
+                    <div class="tags">
+                        <span class="tag">●●●●●●●●</span>
+                        <span class="tag">●●●●●●●●●●●</span>
+                    </div>
+                    <p class="summary">●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●</p>
+                </div>
+            </div>
+        </div>
+    </main>
 
     <section class="section" id="contact">
         <div class="contact-icon">
