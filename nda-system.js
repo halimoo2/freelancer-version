@@ -9,12 +9,13 @@
 class NDAAccessSystem {
     constructor() {
         this.isAuthenticated = false;
-        this.correctCode = '123456'; // Demo code - would be validated by backend
+        this.authToken = null;
+        this.authExpiry = null;
         this.currentCode = '';
         this.digitInputs = [];
         this.modal = null;
         this.lockAnimationTimeout = null;
-        
+
         this.init();
     }
     
