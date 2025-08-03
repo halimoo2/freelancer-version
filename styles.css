@@ -417,12 +417,13 @@ div {
     text-align: center;
 }
 
-/* Filters Section Styling */
+/* Enhanced Filters Section Styling */
 .filters-section {
-    background-color: var(--bg-clr);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-    padding: 20px 0;
-    margin-bottom: 20px;
+    background: linear-gradient(135deg, var(--bg-clr) 0%, rgba(255, 153, 0, 0.02) 100%);
+    border-bottom: 2px solid rgba(255, 153, 0, 0.1);
+    padding: 30px 0;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
 }
 
 .filters-container {
@@ -432,17 +433,59 @@ div {
     display: block;
 }
 
-/* Filter Bar Layout */
-.filter-bar {
+/* Filter Header */
+.filter-header {
     display: flex;
-    flex-wrap: wrap;
-    gap: 16px;
-    align-items: flex-end;
-    margin-bottom: 16px;
-    padding: 20px;
-    background: rgba(255, 255, 255, 0.5);
-    border: 1px solid rgba(0, 0, 0, 0.1);
-    border-radius: 12px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid rgba(255, 153, 0, 0.2);
+}
+
+.filter-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-clr);
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-title::before {
+    content: "🔍";
+    font-size: 1.2rem;
+}
+
+.clear-all-btn {
+    background: transparent;
+    border: 2px solid var(--accent-clr);
+    color: var(--accent-clr);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.clear-all-btn:hover {
+    background: var(--accent-clr);
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* Primary Filters Section */
+.primary-filters {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(255, 153, 0, 0.2);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 20px;
     backdrop-filter: blur(10px);
 }
 
