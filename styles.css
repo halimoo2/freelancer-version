@@ -417,25 +417,280 @@ div {
     text-align: center;
 }
 
-/* Filters placeholder container */
+/* Filters Section Styling */
+.filters-section {
+    background-color: var(--bg-clr);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 20px 0;
+    margin-bottom: 20px;
+}
+
 .filters-container {
-    padding: 20px;
-    margin: 20px auto;
     max-width: 1200px;
-    min-height: 40px;
-    border: 2px dashed var(--accent-clr);
+    margin: 0 auto;
+    padding: 0 20px;
+    display: block;
+}
+
+/* Filter Bar Layout */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-end;
+    margin-bottom: 16px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+}
+
+/* Search Container */
+.search-container {
+    position: relative;
+    flex: 1;
+    min-width: 250px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 12px 16px 12px 44px;
+    border: 2px solid rgba(0, 0, 0, 0.1);
     border-radius: 8px;
-    background-color: rgba(255, 153, 0, 0.05);
+    font-size: 1rem;
+    background: var(--bg-clr);
+    color: var(--text-clr);
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--accent-clr);
+    box-shadow: 0 0 0 3px rgba(255, 153, 0, 0.2);
+}
+
+.search-input::placeholder {
+    color: var(--industry-clr);
+}
+
+.search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--industry-clr);
+    font-size: 1rem;
+    pointer-events: none;
+}
+
+/* Filter Controls Layout */
+.filter-controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Filter Group Styling */
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 140px;
+}
+
+.filter-label {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-clr);
+    margin-bottom: 0;
+}
+
+.filter-select {
+    padding: 10px 12px;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background: var(--bg-clr);
+    color: var(--text-clr);
+    cursor: pointer;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: var(--accent-clr);
+    box-shadow: 0 0 0 3px rgba(255, 153, 0, 0.2);
+}
+
+.filter-select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: rgba(0, 0, 0, 0.05);
+}
+
+/* Privacy Filter Toggle */
+.privacy-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-start;
+}
+
+.privacy-toggle {
+    display: flex;
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.privacy-btn {
+    padding: 10px 16px;
+    border: none;
+    background: transparent;
+    color: var(--text-clr);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.privacy-btn:hover {
+    background: rgba(255, 153, 0, 0.1);
+}
+
+.privacy-btn.active {
+    background: var(--accent-clr);
+    color: white;
+    font-weight: 600;
+}
+
+.privacy-btn:focus {
+    outline: none;
+    box-shadow: inset 0 0 0 2px rgba(255, 153, 0, 0.4);
+}
+
+/* Advanced Filters (Date & Sort Placeholders) */
+.advanced-filters {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    padding: 16px 20px;
+    background: rgba(0, 0, 0, 0.02);
+    border: 1px dashed rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.date-range-placeholder .filter-label,
+.sort-placeholder .filter-label {
     color: var(--industry-clr);
     font-style: italic;
+}
+
+.date-inputs-placeholder {
     display: flex;
-    justify-content: center;
+    gap: 8px;
     align-items: center;
 }
 
-.filters-container::after {
-    content: "Filters will be implemented in later phases";
+.date-input {
+    padding: 8px 10px;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    border-radius: 6px;
     font-size: 0.9rem;
+    background: var(--bg-clr);
+    color: var(--industry-clr);
+    width: 140px;
+}
+
+.date-separator {
+    color: var(--industry-clr);
+    font-size: 0.9rem;
+}
+
+/* Active Filters (Chips) */
+.active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+    min-height: 32px;
+    align-items: center;
+}
+
+.filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: var(--accent-clr);
+    color: white;
+    border-radius: 16px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-chip:hover {
+    background: #e68a00;
+    transform: translateY(-1px);
+}
+
+.filter-chip .remove-btn {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 1rem;
+    padding: 0;
+    margin-left: 4px;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+}
+
+.filter-chip .remove-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Dark Theme Support */
+body:has(#theme-toggle:checked) .filters-section {
+    border-bottom-color: #333;
+}
+
+body:has(#theme-toggle:checked) .filter-bar {
+    background: rgba(26, 26, 26, 0.8);
+    border-color: #333;
+}
+
+body:has(#theme-toggle:checked) .search-input,
+body:has(#theme-toggle:checked) .filter-select {
+    border-color: #333;
+    background: #2a2a2a;
+}
+
+body:has(#theme-toggle:checked) .privacy-toggle {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: #333;
+}
+
+body:has(#theme-toggle:checked) .advanced-filters {
+    background: rgba(255, 255, 255, 0.02);
+    border-color: #444;
+}
+
+body:has(#theme-toggle:checked) .date-input {
+    background: #2a2a2a;
+    border-color: #333;
 }
 
 /* Main projects section */
