@@ -226,6 +226,87 @@ class ProjectDetailSystem {
         
         console.log(`Found ${this.projectCards.length} project cards`);
     }
+
+    async fetchProjectById(projectId) {
+        // Check cache first
+        const cacheKey = `project_${projectId}`;
+        const cached = this.apiCache.get(cacheKey);
+        if (cached && (Date.now() - cached.timestamp) < this.cacheExpiry) {
+            return cached.data;
+        }
+
+        try {
+            const headers = {};
+
+            // Add authentication token if available
+            if (window.ndaSystem && window.ndaSystem.authToken) {
+                headers['Authorization'] = `Bearer ${window.ndaSystem.authToken}`;
+            }
+
+            const response = await fetch(`/api/entries/${projectId}`, { headers });
+
+            if (!response.ok) {
+                if (response.status === 401) {
+                    throw new Error('NDA authentication required');
+                } else if (response.status === 404) {
+                    throw new Error('Project not found');
+                } else {
+                    throw new Error(`API error: ${response.status}`);
+                }
+            }
+
+            const projectData = await response.json();
+
+            // Cache the result
+            this.apiCache.set(cacheKey, {
+                data: projectData,
+                timestamp: Date.now()
+            });
+
+            return projectData;
+
+        } catch (error) {
+            console.error(`Failed to fetch project ${projectId}:`, error);
+            throw error;
+        }
+    }
+
+    async fetchProjectSummaries() {
+        const cacheKey = 'project_summaries';
+        const cached = this.apiCache.get(cacheKey);
+        if (cached && (Date.now() - cached.timestamp) < this.cacheExpiry) {
+            return cached.data;
+        }
+
+        try {
+            const headers = {};
+
+            // Add authentication token if available
+            if (window.ndaSystem && window.ndaSystem.authToken) {
+                headers['Authorization'] = `Bearer ${window.ndaSystem.authToken}`;
+            }
+
+            const response = await fetch('/api/entries?limit=100', { headers });
+
+            if (!response.ok) {
+                throw new Error(`API error: ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            // Cache the result
+            this.apiCache.set(cacheKey, {
+                data: data.entries,
+                timestamp: Date.now()
+            });
+
+            return data.entries;
+
+        } catch (error) {
+            console.error('Failed to fetch project summaries:', error);
+            throw error;
+        }
+    }
     
     setupEventListeners() {
         // Project card click handlers
