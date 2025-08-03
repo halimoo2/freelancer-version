@@ -71,13 +71,319 @@
 
 </head>
 <body>
-    
-    <div class="logo"><strong>rantilini</strong></div>
-    <div class="menu">
-        <nav>
-            <a class="nav-link" href="#contact" data-upper="CONTACT">Contact</a>
-        </nav>
+    <!-- Skip navigation for accessibility -->
+    <a href="#projects-grid" class="skip-to-content">Skip to main content</a>
+
+    <!-- NDA Code Entry Modal -->
+    <div id="ndaModal" class="nda-modal" role="dialog" aria-labelledby="ndaModalTitle" aria-describedby="ndaModalDesc" aria-hidden="true">
+        <div class="nda-modal-backdrop" aria-hidden="true"></div>
+        <div class="nda-modal-container">
+            <div class="nda-modal-content">
+                <!-- Modal Header -->
+                <div class="nda-modal-header">
+                    <h2 id="ndaModalTitle" class="nda-modal-title">
+                        <i class="fas fa-lock nda-lock-icon" aria-hidden="true"></i>
+                        NDA Access Required
+                    </h2>
+                    <button type="button" class="nda-modal-close" aria-label="Close NDA access form">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="nda-modal-body">
+                    <p id="ndaModalDesc" class="nda-modal-description">
+                        Enter your 6-digit NDA access code to view protected work experiences and project details.
+                    </p>
+
+                    <!-- OTP-Style Code Entry -->
+                    <form id="ndaForm" class="nda-form" novalidate>
+                        <div class="nda-code-container" role="group" aria-labelledby="ndaCodeLabel">
+                            <label id="ndaCodeLabel" class="sr-only">6-digit NDA access code</label>
+                            <input type="text" maxlength="1" pattern="[0-9]" class="nda-digit-input" data-index="0" aria-label="Digit 1 of 6" autocomplete="off">
+                            <input type="text" maxlength="1" pattern="[0-9]" class="nda-digit-input" data-index="1" aria-label="Digit 2 of 6" autocomplete="off">
+                            <input type="text" maxlength="1" pattern="[0-9]" class="nda-digit-input" data-index="2" aria-label="Digit 3 of 6" autocomplete="off">
+                            <input type="text" maxlength="1" pattern="[0-9]" class="nda-digit-input" data-index="3" aria-label="Digit 4 of 6" autocomplete="off">
+                            <input type="text" maxlength="1" pattern="[0-9]" class="nda-digit-input" data-index="4" aria-label="Digit 5 of 6" autocomplete="off">
+                            <input type="text" maxlength="1" pattern="[0-9]" class="nda-digit-input" data-index="5" aria-label="Digit 6 of 6" autocomplete="off">
+                        </div>
+
+                        <!-- Error Message -->
+                        <div id="ndaError" class="nda-error" role="alert" aria-live="polite" aria-hidden="true">
+                            <i class="fas fa-exclamation-triangle" aria-hidden="true"></i>
+                            <span class="nda-error-text">Invalid code. Please try again.</span>
+                        </div>
+
+                        <!-- Success Message -->
+                        <div id="ndaSuccess" class="nda-success" role="alert" aria-live="polite" aria-hidden="true">
+                            <i class="fas fa-check-circle" aria-hidden="true"></i>
+                            <span class="nda-success-text">Access granted! NDA-protected content is now unlocked.</span>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="nda-form-actions">
+                            <button type="submit" class="nda-submit-btn" disabled>
+                                <i class="fas fa-unlock" aria-hidden="true"></i>
+                                Unlock Content
+                            </button>
+                            <button type="button" class="nda-clear-btn">
+                                <i class="fas fa-backspace" aria-hidden="true"></i>
+                                Clear
+                            </button>
+                        </div>
+
+                        <!-- Help Text -->
+                        <div class="nda-help-text">
+                            <p><strong>For demo purposes:</strong> Use code <code>123456</code> to unlock protected content.</p>
+                            <p>In production, this would validate against secure backend authentication.</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
+
+    <!-- Project Detail View Modal -->
+    <div id="projectDetailModal" class="project-detail-modal" role="dialog" aria-labelledby="projectDetailTitle" aria-describedby="projectDetailContent" aria-hidden="true">
+        <div class="project-detail-backdrop" aria-hidden="true"></div>
+        <div class="project-detail-container">
+            <div class="project-detail-content">
+                <!-- Modal Header -->
+                <div class="project-detail-header">
+                    <button type="button" class="project-detail-back" aria-label="Back to projects grid">
+                        <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                        <span>Back to Projects</span>
+                    </button>
+                    <button type="button" class="project-detail-close" aria-label="Close project details">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <!-- Project Detail Body -->
+                <div id="projectDetailContent" class="project-detail-body">
+                    <!-- Project Title Section -->
+                    <div class="project-title-section">
+                        <div class="project-title-container">
+                            <h1 id="projectDetailTitle" class="project-title">Project Title</h1>
+                            <div class="project-badges">
+                                <!-- NDA Badge (conditionally shown) -->
+                                <span class="nda-access-badge" style="display: none;">
+                                    <i class="fas fa-unlock" aria-hidden="true"></i>
+                                    NDA Access Granted
+                                </span>
+                            </div>
+                        </div>
+                        <div class="project-meta-summary">
+                            <span class="project-date-range">Jan 2022 – May 2023</span>
+                            <span class="project-status">Completed</span>
+                        </div>
+                    </div>
+
+                    <!-- Main Content Grid -->
+                    <div class="project-main-content">
+                        <!-- Left Column: Media and Summary -->
+                        <div class="project-left-column">
+                            <!-- Media Section -->
+                            <section class="project-media-section" aria-labelledby="mediaSectionTitle">
+                                <h2 id="mediaSectionTitle" class="section-title">Project Media</h2>
+                                <div class="media-container">
+                                    <div class="media-viewer">
+                                        <div class="media-placeholder active" data-media-type="image">
+                                            <img src="https://via.placeholder.com/600x400/4A7CB2/ffffff?text=Project+Image" alt="Project media" class="media-image">
+                                        </div>
+                                        <div class="media-placeholder" data-media-type="video">
+                                            <div class="video-placeholder">
+                                                <i class="fas fa-play-circle" aria-hidden="true"></i>
+                                                <p>Video Demo</p>
+                                            </div>
+                                        </div>
+                                        <div class="media-placeholder" data-media-type="3d">
+                                            <div class="threejs-placeholder">
+                                                <i class="fas fa-cube" aria-hidden="true"></i>
+                                                <p>3D Model Viewer</p>
+                                                <span class="coming-soon">Coming Soon</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="media-controls">
+                                        <button type="button" class="media-btn active" data-media="image" aria-label="View project image">
+                                            <i class="fas fa-image" aria-hidden="true"></i>
+                                            Image
+                                        </button>
+                                        <button type="button" class="media-btn" data-media="video" aria-label="View project video">
+                                            <i class="fas fa-video" aria-hidden="true"></i>
+                                            Video
+                                        </button>
+                                        <button type="button" class="media-btn" data-media="3d" aria-label="View 3D model">
+                                            <i class="fas fa-cube" aria-hidden="true"></i>
+                                            3D Model
+                                        </button>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Project Summary -->
+                            <section class="project-summary-section" aria-labelledby="summarySectionTitle">
+                                <h2 id="summarySectionTitle" class="section-title">Project Summary</h2>
+                                <div class="project-summary">
+                                    <p>This is a comprehensive project summary that provides detailed insights into the goals, methodology, and outcomes of the work. The summary will be populated with actual project content from the data model.</p>
+                                    <p>Additional paragraphs can provide more context about the technical challenges, innovative solutions, and impact of the project on the target industry or research field.</p>
+                                </div>
+                            </section>
+                        </div>
+
+                        <!-- Right Column: Metadata and Details -->
+                        <div class="project-right-column">
+                            <!-- Disciplines and Industries -->
+                            <section class="project-tags-section" aria-labelledby="tagsSectionTitle">
+                                <h2 id="tagsSectionTitle" class="section-title">Disciplines & Industries</h2>
+                                <div class="project-tags-container">
+                                    <div class="tag-group">
+                                        <h3 class="tag-group-title">Disciplines</h3>
+                                        <div class="tag-list disciplines-tags">
+                                            <span class="project-tag discipline-tag">AI/ML</span>
+                                            <span class="project-tag discipline-tag">Computer Vision</span>
+                                        </div>
+                                    </div>
+                                    <div class="tag-group">
+                                        <h3 class="tag-group-title">Industries</h3>
+                                        <div class="tag-list industries-tags">
+                                            <span class="project-tag industry-tag">Healthcare</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Affiliate Institutions -->
+                            <section class="project-institutions-section" aria-labelledby="institutionsSectionTitle">
+                                <h2 id="institutionsSectionTitle" class="section-title">Affiliate Institutions</h2>
+                                <div class="institutions-container">
+                                    <div class="institution-card">
+                                        <div class="institution-logo">
+                                            <img src="https://via.placeholder.com/80x80/4A7CB2/ffffff?text=LOGO" alt="Institution logo" class="logo-image">
+                                        </div>
+                                        <div class="institution-info">
+                                            <h3 class="institution-name">Imperial College London</h3>
+                                            <div class="institution-details">
+                                                <span class="institution-country">
+                                                    <img src="https://flagcdn.com/w20/gb.png" alt="United Kingdom flag" class="country-flag">
+                                                    United Kingdom
+                                                </span>
+                                                <a href="https://www.imperial.ac.uk" target="_blank" rel="noopener noreferrer" class="institution-link">
+                                                    <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                                                    Visit Website
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- Skills and Toolsets -->
+                            <section class="project-skills-section" aria-labelledby="skillsSectionTitle">
+                                <h2 id="skillsSectionTitle" class="section-title">Skills & Toolsets</h2>
+                                <div class="skills-container">
+                                    <div class="skill-category">
+                                        <h3 class="skill-category-title">Programming Languages</h3>
+                                        <div class="skill-tags">
+                                            <span class="skill-tag">Python</span>
+                                            <span class="skill-tag">JavaScript</span>
+                                            <span class="skill-tag">C++</span>
+                                        </div>
+                                    </div>
+                                    <div class="skill-category">
+                                        <h3 class="skill-category-title">Frameworks & Tools</h3>
+                                        <div class="skill-tags">
+                                            <span class="skill-tag">TensorFlow</span>
+                                            <span class="skill-tag">OpenCV</span>
+                                            <span class="skill-tag">React</span>
+                                        </div>
+                                    </div>
+                                    <div class="skill-category">
+                                        <h3 class="skill-category-title">Hardware</h3>
+                                        <div class="skill-tags">
+                                            <span class="skill-tag">Raspberry Pi</span>
+                                            <span class="skill-tag">Arduino</span>
+                                            <span class="skill-tag">Custom PCB</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+
+                            <!-- External Links -->
+                            <section class="project-links-section" aria-labelledby="linksSectionTitle">
+                                <h2 id="linksSectionTitle" class="section-title">External Links</h2>
+                                <div class="external-links-container">
+                                    <a href="#" class="external-link github-link" target="_blank" rel="noopener noreferrer">
+                                        <div class="link-icon">
+                                            <i class="fab fa-github" aria-hidden="true"></i>
+                                        </div>
+                                        <div class="link-info">
+                                            <span class="link-title">GitHub Repository</span>
+                                            <span class="link-description">View source code and documentation</span>
+                                        </div>
+                                        <i class="fas fa-external-link-alt link-arrow" aria-hidden="true"></i>
+                                    </a>
+
+                                    <a href="#" class="external-link demo-link" target="_blank" rel="noopener noreferrer">
+                                        <div class="link-icon">
+                                            <i class="fas fa-play-circle" aria-hidden="true"></i>
+                                        </div>
+                                        <div class="link-info">
+                                            <span class="link-title">Live Demo</span>
+                                            <span class="link-description">Try the interactive demonstration</span>
+                                        </div>
+                                        <i class="fas fa-external-link-alt link-arrow" aria-hidden="true"></i>
+                                    </a>
+
+                                    <a href="#" class="external-link publication-link" target="_blank" rel="noopener noreferrer">
+                                        <div class="link-icon">
+                                            <i class="fas fa-file-alt" aria-hidden="true"></i>
+                                        </div>
+                                        <div class="link-info">
+                                            <span class="link-title">Research Publication</span>
+                                            <span class="link-description">Read the academic paper</span>
+                                        </div>
+                                        <i class="fas fa-external-link-alt link-arrow" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+
+                    <!-- NDA-Protected Content Overlay -->
+                    <div class="nda-protected-overlay" style="display: none;">
+                        <div class="nda-protected-content">
+                            <i class="fas fa-lock nda-protected-icon" aria-hidden="true"></i>
+                            <h2 class="nda-protected-title">This content is protected</h2>
+                            <p class="nda-protected-message">Please enter an NDA code to view this project's detailed information.</p>
+                            <button type="button" class="nda-unlock-btn">
+                                <i class="fas fa-unlock" aria-hidden="true"></i>
+                                Enter NDA Code
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Site Navigation & Logo -->
+    <nav class="site-nav" role="navigation">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="#" class="logo-link" aria-label="Rantilini homepage">
+                    <strong>rantilini</strong>
+                </a>
+            </div>
+            <div class="nav-menu">
+                <a class="nav-link" href="#contact" aria-label="Contact section">
+                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                    Contact
+                </a>
+            </div>
+        </div>
+    </nav>
 
     <!-- Theme toggle -->
     <input type="checkbox" id="theme-toggle" class="theme-toggle" hidden>
@@ -86,23 +392,76 @@
         <i class="fas fa-sun"></i>
     </label>
 
-    <header>
-        <label for="toggle-input" class="toggle-label">
-            <h1>
-                <span class="full-name">Rantilini S. Samaratunga</span>
-                <span class="short-name">Rantilini S.</span>
-                <span class="shortest-name">Rantilini</span>
-            </h1>
-        </label>
-        <input type="checkbox" id="toggle-input" class="toggle-checkbox" />
-        <span id="fold-down">
-            <input type="text" id="secure-input" maxlength="15" placeholder="Unlock Full CV with Share Code" 
-                   title="Unlock Full CV with Share Code" />
-            <button type="button" class="icon-button">
-                <i class="fas fa-lock"></i>
-            </button>
-        </span>
-        <div class="discipline-tape"></div>
+    <!-- About Modal -->
+    <div id="aboutModal" class="about-modal" role="dialog" aria-labelledby="aboutModalTitle" aria-describedby="aboutModalContent" aria-hidden="true">
+        <div class="about-modal-backdrop" aria-hidden="true"></div>
+        <div class="about-modal-container">
+            <div class="about-modal-content">
+                <div class="about-modal-header">
+                    <h2 id="aboutModalTitle" class="about-modal-title">
+                        <i class="fas fa-info-circle" aria-hidden="true"></i>
+                        About This Portfolio
+                    </h2>
+                    <button type="button" class="about-modal-close" aria-label="Close about modal">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <div class="about-modal-body">
+                    <div id="aboutModalContent" class="about-content">
+                        <div class="about-section">
+                            <h3>Interactive Portfolio Experience</h3>
+                            <p>Welcome to my interactive portfolio showcasing research, engineering, and design projects across AI/ML, robotics, computer vision, and electronics.</p>
+                        </div>
+
+                        <div class="about-section">
+                            <h3>NDA-Protected Content</h3>
+                            <p>Some projects contain confidential work requiring NDA access. Look for the <i class="fas fa-lock" aria-hidden="true"></i> lock icons throughout the site to unlock protected content.</p>
+                            <div class="demo-code-info">
+                                <p><strong>Demo Access:</strong> Use code <code>123456</code> to explore NDA features.</p>
+                            </div>
+                        </div>
+
+                        <div class="about-section">
+                            <h3>Project Filtering</h3>
+                            <p>Use the comprehensive filter system below to explore projects by discipline, industry, institution, and privacy type. The interface supports multi-select filtering with real-time results.</p>
+                        </div>
+
+                        <div class="about-section">
+                            <h3>Responsive Design</h3>
+                            <p>This portfolio is designed to work seamlessly across all devices, from mobile phones to large desktop displays, maintaining accessibility and usability standards.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header Section -->
+    <header class="main-header" role="banner">
+        <div class="header-content">
+            <div class="header-title-section">
+                <h1 class="main-title">
+                    <span class="full-name">
+                        R<span class="nda-letter" data-letter="a" tabindex="0" role="button" aria-label="Click to access NDA-protected content">a</span>ntilini S. S<span class="nda-letter" data-letter="a" tabindex="0" role="button" aria-label="Click to access NDA-protected content">a</span>m<span class="nda-letter" data-letter="a" tabindex="0" role="button" aria-label="Click to access NDA-protected content">a</span>r<span class="nda-letter" data-letter="a" tabindex="0" role="button" aria-label="Click to access NDA-protected content">a</span>tung<span class="nda-letter" data-letter="a" tabindex="0" role="button" aria-label="Click to access NDA-protected content">a</span>
+                    </span>
+                    <span class="short-name">
+                        R<span class="nda-letter" data-letter="a" tabindex="0" role="button" aria-label="Click to access NDA-protected content">a</span>ntilini S.
+                    </span>
+                    <span class="shortest-name">
+                        R<span class="nda-letter" data-letter="a" tabindex="0" role="button" aria-label="Click to access NDA-protected content">a</span>ntilini
+                    </span>
+                </h1>
+                <button type="button" class="info-popup-trigger" aria-label="Learn more about this portfolio" title="About this portfolio">
+                    <img src="assets/images/info_popup_icon.svg" alt="Information" class="info-icon" />
+                    <span class="info-text">About</span>
+                </button>
+            </div>
+
+            <p class="header-description">
+                Researcher <span class="pipe">|</span> Engineer <span class="pipe">|</span> Designer
+            </p>
+        </div>
+        <div class="discipline-tape">
             <p>
                 <input type="checkbox" id="disc-rob" class="discipline-toggle" hidden>
                 <label for="disc-rob" class="discipline-link top-left-bott-right" style="--line-length: 100%;">Robotics</label>
@@ -137,6 +496,332 @@
         </a> 
     </header>
 
+    <!-- Enhanced Filters Section -->
+    <section class="filters-section" role="region" aria-label="Project Filters">
+        <div class="filters-container">
+            <!-- Filter Header -->
+            <div class="filter-header">
+                <h2 class="filter-title">
+                    <i class="fas fa-filter" aria-hidden="true"></i>
+                    Filter Projects
+                </h2>
+                <button type="button" class="clear-all-btn" id="clearAllFilters" aria-label="Clear all active filters">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                    Clear All
+                </button>
+            </div>
+
+            <!-- Primary Search Bar -->
+            <div class="primary-search-section">
+                <div class="search-container">
+                    <label for="searchInput" class="search-label">Search Projects</label>
+                    <div class="search-input-wrapper">
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search by title, description, or keywords..." aria-label="Search projects by title, description, or keywords">
+                        <i class="fas fa-search search-icon" aria-hidden="true"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collapsible Filter Categories -->
+            <div class="filter-categories-grid">
+                <!-- Disciplines Category -->
+                <div class="filter-category-card">
+                    <button type="button" class="category-toggle" aria-expanded="true" aria-controls="disciplines-content" data-category="disciplines">
+                        <div class="category-header">
+                            <div class="category-info">
+                                <i class="fas fa-cog category-icon" aria-hidden="true"></i>
+                                <div class="category-text">
+                                    <h3 class="category-title">Disciplines</h3>
+                                    <p class="category-description">Select technical disciplines</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down category-chevron" aria-hidden="true"></i>
+                        </div>
+                    </button>
+                    <div id="disciplines-content" class="category-content" aria-hidden="false">
+                        <div class="filter-pills-container" role="group" aria-labelledby="disciplines-label">
+                            <input type="checkbox" id="discipline-ai-ml" class="filter-checkbox" data-category="discipline" data-value="AI/ML">
+                            <label for="discipline-ai-ml" class="filter-pill">
+                                <span class="pill-text">AI/ML</span>
+                                <i class="fas fa-check pill-check" aria-hidden="true"></i>
+                            </label>
+
+                            <input type="checkbox" id="discipline-computer-vision" class="filter-checkbox" data-category="discipline" data-value="Computer Vision">
+                            <label for="discipline-computer-vision" class="filter-pill">
+                                <span class="pill-text">Computer Vision</span>
+                                <i class="fas fa-check pill-check" aria-hidden="true"></i>
+                            </label>
+
+                            <input type="checkbox" id="discipline-robotics" class="filter-checkbox" data-category="discipline" data-value="Robotics">
+                            <label for="discipline-robotics" class="filter-pill">
+                                <span class="pill-text">Robotics</span>
+                                <i class="fas fa-check pill-check" aria-hidden="true"></i>
+                            </label>
+
+                            <input type="checkbox" id="discipline-electronics" class="filter-checkbox" data-category="discipline" data-value="Electronics">
+                            <label for="discipline-electronics" class="filter-pill">
+                                <span class="pill-text">Electronics</span>
+                                <i class="fas fa-check pill-check" aria-hidden="true"></i>
+                            </label>
+
+                            <input type="checkbox" id="discipline-ar-vr" class="filter-checkbox" data-category="discipline" data-value="AR/VR">
+                            <label for="discipline-ar-vr" class="filter-pill">
+                                <span class="pill-text">AR/VR</span>
+                                <i class="fas fa-check pill-check" aria-hidden="true"></i>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Industries Category -->
+                <div class="filter-category-card">
+                    <button type="button" class="category-toggle" aria-expanded="true" aria-controls="industries-content" data-category="industries">
+                        <div class="category-header">
+                            <div class="category-info">
+                                <i class="fas fa-industry category-icon" aria-hidden="true"></i>
+                                <div class="category-text">
+                                    <h3 class="category-title">Industries</h3>
+                                    <p class="category-description">Select application industries</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down category-chevron" aria-hidden="true"></i>
+                        </div>
+                    </button>
+                    <div id="industries-content" class="category-content" aria-hidden="false">
+                        <div class="filter-pills-container" role="group" aria-labelledby="industries-label">
+                            <input type="checkbox" id="industry-healthcare" class="filter-checkbox" data-category="industry" data-value="Healthcare">
+                            <label for="industry-healthcare" class="filter-pill">
+                                <span class="pill-text">Healthcare</span>
+                                <i class="fas fa-check pill-check" aria-hidden="true"></i>
+                            </label>
+
+                            <input type="checkbox" id="industry-surgery" class="filter-checkbox" data-category="industry" data-value="Surgery">
+                            <label for="industry-surgery" class="filter-pill">
+                                <span class="pill-text">Surgery</span>
+                                <i class="fas fa-check pill-check" aria-hidden="true"></i>
+                            </label>
+
+                            <input type="checkbox" id="industry-metrology" class="filter-checkbox" data-category="industry" data-value="Metrology">
+                            <label for="industry-metrology" class="filter-pill">
+                                <span class="pill-text">Metrology</span>
+                                <i class="fas fa-check pill-check" aria-hidden="true"></i>
+                            </label>
+
+                            <input type="checkbox" id="industry-agriculture" class="filter-checkbox" data-category="industry" data-value="Agriculture">
+                            <label for="industry-agriculture" class="filter-pill">
+                                <span class="pill-text">Agriculture</span>
+                                <i class="fas fa-check pill-check" aria-hidden="true"></i>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Filters Category -->
+                <div class="filter-category-card">
+                    <button type="button" class="category-toggle" aria-expanded="false" aria-controls="additional-content" data-category="additional">
+                        <div class="category-header">
+                            <div class="category-info">
+                                <i class="fas fa-sliders-h category-icon" aria-hidden="true"></i>
+                                <div class="category-text">
+                                    <h3 class="category-title">Additional Filters</h3>
+                                    <p class="category-description">Institution, privacy, and sorting</p>
+                                </div>
+                            </div>
+                            <i class="fas fa-chevron-down category-chevron" aria-hidden="true"></i>
+                        </div>
+                    </button>
+                    <div id="additional-content" class="category-content collapsed" aria-hidden="true">
+                        <div class="additional-filters-grid">
+                            <!-- Institution Filter -->
+                            <div class="filter-control">
+                                <label for="affiliationFilter" class="filter-label">
+                                    <i class="fas fa-university" aria-hidden="true"></i>
+                                    Institution
+                                </label>
+                                <select id="affiliationFilter" class="filter-select" aria-label="Filter by institution">
+                                    <option value="">All Institutions</option>
+                                    <option value="Imperial College London">Imperial College London</option>
+                                    <option value="Bournemouth University">Bournemouth University</option>
+                                    <option value="Renishaw PLC">Renishaw PLC</option>
+                                </select>
+                            </div>
+
+                            <!-- Privacy Filter Toggle -->
+                            <div class="filter-control">
+                                <span class="filter-label">
+                                    <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                                    Privacy Type
+                                </span>
+                                <div class="privacy-toggle" role="radiogroup" aria-label="Filter by privacy type">
+                                    <button type="button" class="privacy-btn active" data-type="all" role="radio" aria-checked="true" aria-label="Show all projects">All</button>
+                                    <button type="button" class="privacy-btn" data-type="public" role="radio" aria-checked="false" aria-label="Show public projects only">Public</button>
+                                    <button type="button" class="privacy-btn" data-type="nda" role="radio" aria-checked="false" aria-label="Show NDA-protected projects only">NDA</button>
+                                </div>
+                            </div>
+
+                            <!-- Sort Control -->
+                            <div class="filter-control">
+                                <label for="sortFilter" class="filter-label">
+                                    <i class="fas fa-sort" aria-hidden="true"></i>
+                                    Sort Order
+                                </label>
+                                <select id="sortFilter" class="filter-select" aria-label="Sort projects">
+                                    <option value="relevance">Relevance (Primary Tags First)</option>
+                                    <option value="matches">Most Tag Matches</option>
+                                    <option value="newest">Newest First</option>
+                                    <option value="oldest">Oldest First</option>
+                                    <option value="title">Title A-Z</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Future Enhancements Category -->
+                <div class="filter-category-card future-category">
+                    <button type="button" class="category-toggle" aria-expanded="false" aria-controls="future-content" data-category="future" disabled>
+                        <div class="category-header">
+                            <div class="category-info">
+                                <i class="fas fa-calendar-alt category-icon" aria-hidden="true"></i>
+                                <div class="category-text">
+                                    <h3 class="category-title">Future Enhancements</h3>
+                                    <p class="category-description">Date range filtering (coming soon)</p>
+                                </div>
+                            </div>
+                            <span class="coming-soon-badge">Coming Soon</span>
+                        </div>
+                    </button>
+                    <div id="future-content" class="category-content collapsed" aria-hidden="true">
+                        <div class="future-filters-placeholder">
+                            <div class="date-range-placeholder">
+                                <label class="filter-label">Date Range Filter</label>
+                                <div class="date-inputs-placeholder">
+                                    <input type="date" id="startDate" class="date-input" placeholder="Start Date" aria-label="Filter by start date" disabled>
+                                    <span class="date-separator">to</span>
+                                    <input type="date" id="endDate" class="date-input" placeholder="End Date" aria-label="Filter by end date" disabled>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Filters Summary -->
+            <div class="active-filters-section">
+                <div class="active-filters-header">
+                    <h3 class="active-filters-title">
+                        <i class="fas fa-filter" aria-hidden="true"></i>
+                        Active Filters
+                    </h3>
+                    <div class="filter-logic-indicator">
+                        <span class="logic-text">Showing: </span>
+                        <span class="logic-formula" id="filterLogicDisplay">All Projects</span>
+                    </div>
+                </div>
+                <div class="active-filters" id="activeFilters" aria-live="polite" aria-label="Currently active filters">
+                    <div class="no-filters-message">
+                        <i class="fas fa-filter" aria-hidden="true"></i>
+                        <span>No filters applied - showing all projects</span>
+                    </div>
+                    <!-- Active filter chips will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main project grid section -->
+    <main class="projects-main">
+        <h2 class="sr-only">Project Portfolio</h2>
+        <div class="projects-grid" id="projects-grid" role="grid" aria-label="Project portfolio grid">
+            <!-- Public project entry cards -->
+            <div class="entry-card public" role="button" tabindex="0" aria-label="Project M-AI-D details"
+                 data-id="project-m-ai-d" data-discipline="AI/ML,Computer Vision" data-industry="Healthcare" data-affiliation="Imperial College London" data-privacy="public" data-start-date="2023-01" data-end-date="2024-12" data-title="Project M-AI-D" data-keywords="computer vision transfer learning lumbar spine vertebrae detection medical imaging MRC funded">
+                <img src="https://via.placeholder.com/300x200/4A7CB2/ffffff?text=M-AI-D" alt="Project M-AI-D Thumbnail" class="card-thumbnail">
+                <div class="card-content">
+                    <h3>Project M-AI-D</h3>
+                    <p class="date">Jan 2023 - Dec 2024</p>
+                    <p class="affiliates">Imperial College London</p>
+                    <div class="tags">
+                        <span class="tag">AI/ML</span>
+                        <span class="tag">Computer Vision</span>
+                        <span class="tag">Healthcare</span>
+                    </div>
+                    <p class="summary">MRC-funded project applying computer vision with transfer learning for lumbar spine vertebrae detection in medical imaging.</p>
+                </div>
+            </div>
+
+            <div class="entry-card public" role="button" tabindex="0" aria-label="THRILS project details"
+                 data-id="thrils" data-discipline="AR/VR,Robotics" data-industry="Surgery" data-affiliation="Bournemouth University" data-privacy="public" data-start-date="2022-03" data-end-date="2023-11" data-title="THRILS" data-keywords="immersive learning surgical skills extended reality force measurement technologies">
+                <img src="https://via.placeholder.com/300x200/B04477/ffffff?text=THRILS" alt="THRILS Project Thumbnail" class="card-thumbnail">
+                <div class="card-content">
+                    <h3>THRILS</h3>
+                    <p class="date">Mar 2022 - Nov 2023</p>
+                    <p class="affiliates">Bournemouth University</p>
+                    <div class="tags">
+                        <span class="tag">AR/VR</span>
+                        <span class="tag">Surgery</span>
+                        <span class="tag">Robotics</span>
+                    </div>
+                    <p class="summary">Immersive learning platform for surgical skills using extended reality and novel force measurement technologies.</p>
+                </div>
+            </div>
+
+            <div class="entry-card public" role="button" tabindex="0" aria-label="SMART OR project details"
+                 data-id="smart-or" data-discipline="Computer Vision,Electronics" data-industry="Surgery" data-affiliation="Bournemouth University" data-privacy="public" data-start-date="2021-06" data-end-date="2022-02" data-title="SMART OR" data-keywords="automated surgical light operation gaze contingent eye tracking technology raspberry pi implementation">
+                <img src="https://via.placeholder.com/300x200/FFA630/000000?text=SMART+OR" alt="SMART OR Project Thumbnail" class="card-thumbnail">
+                <div class="card-content">
+                    <h3>SMART OR</h3>
+                    <p class="date">Jun 2021 - Feb 2022</p>
+                    <p class="affiliates">Bournemouth University</p>
+                    <div class="tags">
+                        <span class="tag">Computer Vision</span>
+                        <span class="tag">Electronics</span>
+                        <span class="tag">Surgery</span>
+                    </div>
+                    <p class="summary">Automated surgical light operation using gaze-contingent eye-tracking technology with Raspberry Pi implementation.</p>
+                </div>
+            </div>
+
+            <!-- NDA-gated project entry cards -->
+            <div class="entry-card nda-gated" role="button" tabindex="0" aria-label="NDA protected project, authentication required"
+                 data-id="confidential-healthcare" data-discipline="AI/ML" data-industry="Healthcare" data-affiliation="Confidential" data-privacy="nda" data-start-date="2022-01" data-end-date="2024-06" data-title="Confidential Healthcare Project" data-keywords="confidential healthcare medical ai machine learning">
+                <div class="overlay">
+                    <i class="fas fa-lock" aria-hidden="true"></i>
+                    <p>NDA required to view this work experience.</p>
+                </div>
+                <img src="https://via.placeholder.com/300x200/8FBA61/ffffff?text=Confidential" alt="Confidential Project Thumbnail" class="card-thumbnail blurred">
+                <div class="card-content blurred">
+                    <h3>Confidential Healthcare Project</h3>
+                    <p class="date">●●●● ●●●● - ●●●● ●●●●</p>
+                    <p class="affiliates">●●●●●●●●●●●●●</p>
+                    <div class="tags">
+                        <span class="tag">●●●●●●●</span>
+                        <span class="tag">●●●●●●●●●●</span>
+                    </div>
+                    <p class="summary">●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●��●●●●●●</p>
+                </div>
+            </div>
+
+            <div class="entry-card nda-gated" role="button" tabindex="0" aria-label="NDA protected project, authentication required"
+                 data-id="industrial-automation" data-discipline="Robotics,Electronics" data-industry="Agriculture" data-affiliation="Confidential" data-privacy="nda" data-start-date="2021-09" data-end-date="2023-12" data-title="Industrial Automation Project" data-keywords="confidential industrial automation robotics electronics agriculture">
+                <div class="overlay">
+                    <i class="fas fa-lock" aria-hidden="true"></i>
+                    <p>NDA required to view this work experience.</p>
+                </div>
+                <img src="https://via.placeholder.com/300x200/4DA1A9/ffffff?text=Confidential" alt="Confidential Project Thumbnail" class="card-thumbnail blurred">
+                <div class="card-content blurred">
+                    <h3>Industrial Automation Project</h3>
+                    <p class="date">●●●● ●●●● - ●●●● ●●●●</p>
+                    <p class="affiliates">●●●●●●●●●●●●●●●●●●●</p>
+                    <div class="tags">
+                        <span class="tag">●●●●●●●●</span>
+                        <span class="tag">●●●●●●●●●●●</span>
+                    </div>
+                    <p class="summary">●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●●��●●●●●●●●●●●●●●●●●●●●●●●</p>
+                </div>
+            </div>
+        </div>
+    </main>
 
     <section class="section" id="contact">
         <div class="contact-icon">
@@ -256,5 +941,11 @@
     <footer class="footer">
         <p>rantilini © 2025</p>
     </footer>
+
+    <!-- NDA Access System JavaScript -->
+    <script src="nda-system.js"></script>
+
+    <!-- Project Detail System JavaScript -->
+    <script src="project-detail-system.js"></script>
 </body>
 </html>
